@@ -1,0 +1,142 @@
+This square translation surface that we just created has a common name: the \textit{square torus}. We may also view the square torus as a 3-Dimensional surface, pictured in Figure \ref{fig:SquareTorus}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\textwidth]{images/SquareTorus.png}
+    \caption{Square Torus}
+    \label{fig:SquareTorus}
+\end{figure}
+
+\begin{proof}
+By our observation following Property \ref{stick}, it suffices to show that $\dot\gamma_{j}(t+)\leq \dot\gamma_{j+1}(t+)$ for all $t\geq 0$, where $j$ is the index of the particle $a_j\in T_i$ with largest $x$-coordinate. Observe that until $a_j,a_{j+1}$ collide, their respective velocities at any time are given by 
+\begin{align}
+    \dot\gamma_{j}(t+)&=\frac{\sum_{k=0}^{n_1-1}m_{j-k}v_{j-k}}{\sum_{k=0}^{n_1-1}m_{j-k}}\label{left}\\ 
+    \dot\gamma_{j+1}(t+)&=\frac{\sum_{k=1}^{n_2}m_{j+k}v_{j+k}}{\sum_{k=0}^{n_2}m_{j+k}} \label{right}
+\end{align}
+for $n_1,n_2\geq 1$, according to \eqref{velo}. The right hand side of \eqref{left} is the slope of the line passing through $P_{j-n_1}$ and $P_{j}$, which is sharply bounded above by $R$, the slope of $T_i$; this follows from $P_j\in\Gamma(r)$ and the convexity of $r$. Similarly, the right hand side of \eqref{right} is the slope of the line passing through $P_{j}$ and $P_{j+n_2}$, which is sharply bounded below by $\tilde R$, the slope of $T_{i+1}$ (see Figure \ref{fig:pf}). Due to monotonicity of polygon slopes, we know $R\leq \tilde R$, and therefore $\dot\gamma_{j}(t+)\leq \dot\gamma_{j+1}(t+)$ as needed.
+\end{proof}
+
+Let $D = 1 \leftrightarrow 2 \leftrightarrow 3 \leftrightarrow 4 \leftrightarrow 5$, and apply these permutations to $D$ in the following way:
+$$D' = (\tau_{a_1} \cdot \tau_{a_{2}} \cdots \tau_{n}) D$$
+Then $D'$ looks something like:
+$$D' = N_1 \leftrightarrow N_2 \leftrightarrow N_3 \leftrightarrow N_4 \leftrightarrow N_5$$ 
+Then, recalling that $K$ is the starting midpoint:
+\begin{itemize}
+    \item If $N_1 = K$ or $N_2 = K$, then the trajectory is short. 
+    \item If $N_3 = K$ or $N_4 = K$, then the trajectory is long. 
+    \item If $N_5 = K$, then the trajectory is a saddle connection.
+\end{itemize}
+
+and consider the list of elements in $S_5$ obtained from the tree direction: $\tau_{a_1}, \tau_{a_2}, \dots, \tau_{a_n}$ and consider the product
+
+\begin{defn}
+\label{def:def3}
+(Third definition of translation surface). A \textit{translation surface} is an equivalence class of polygons in the plane with edge identification: Each translation surface is a finite union of polygons in $\C$, together with a choice of pairing of parallel sides of equal length that are on "opposite sides." Two such collections of polygons are considered to define the same translation surface if one can be cut into pieces along straight lines and these pieces can be translated and re-glued to form the other collection of polygons. When a polygon is cut in two, the two new boundary components must be identified, and two polygons can be glued together along a pair of edges only if these edges are identified.
+\end{defn}
+
+That is, the point-mass will return to its starting position in finite time and go off in the same direction as it began.
+
+\begin{align*}
+        v &= \sigma_1 \cdot \sigma_2 \cdot \begin{pmatrix} 1\\ 0 \end{pmatrix} \\
+        &= \begin{pmatrix} \phi & \phi \\ 1 & \phi \end{pmatrix} \cdot \begin{pmatrix} \phi & 1 \\ \phi & \phi \end{pmatrix} \cdot \begin{pmatrix} 1\\ 0 \end{pmatrix} \\
+        &= \begin{pmatrix} 2\phi + 2 \\ 2\phi + 1 \end{pmatrix} \approx \begin{pmatrix} 5.24 \\ 4.24 \end{pmatrix} %\tag{Recall $\phi^2 = \phi +1$}
+    \end{align*}
+    
+    
+The image of each $\sigma_i$ acting on the golden L can be seen in Figures \ref{sigma0app}, \ref{sigma1app}, \ref{sigma2app}, and \ref{sigma3app}. Note that $\sigma_0$ is a horizontal shear and $\sigma_3$ is a vertical shear. Since these are elements of the Veech group of the double L, we know that they send the golden L to itself, up to a cut and paste. See Figure \ref{cutandpaste} for visual demonstration of how this works. Notice the sides are identified by color.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[h]{0.45\textwidth}
+        \centering
+        \input{TikzFigures/Sigma0Cut.tikz}
+        %\caption{$\sigma_0$ with cuts denoted by blue dotted lines}
+    \end{subfigure}
+    \begin{subfigure}[h]{0.45\textwidth}
+        \centering
+        \input{TikzFigures/Sigma0CutPaste.tikz}
+        %\caption{$\sigma_2$ with cut and paste}
+    \end{subfigure}
+    \caption{$\sigma_0$ acting on the golden L with cuts along the blue dotted lines}
+    \label{cutandpaste}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/ConePoint2.png}
+    \caption{Caption}
+    \label{fig:ConePoint2}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.3\textwidth]{images/ConePoint1.png}
+    \caption{Caption}
+    \label{fig:ConePoint1}
+\end{figure}
+
+@article{triangle,
+    author = {George Tokarsky, Jacob Garber, Boyan Marinov, Kenneth Moore},
+    title = {One hundred and twelve point three degree theorem},
+    year = {2018},
+    %eprint = {1808.06667},
+    %archivePrefix = {arXiv}
+}
+
+By our observation following Property \ref{stick}, it suffices to show that $\dot\gamma_{j}(t+)\leq \dot\gamma_{j+1}(t+)$ for all $t\geq 0$, where $j$ is the index of the particle $a_j\in T_i$ with largest $x$-coordinate. Observe that until $a_j,a_{j+1}$ collide, their respective velocities at any time are given by 
+\begin{align}
+    \dot\gamma_{j}(t+)&=\frac{\sum_{k=0}^{n_1-1}m_{j-k}v_{j-k}}{\sum_{k=0}^{n_1-1}m_{j-k}}\label{left}\\ 
+    \dot\gamma_{j+1}(t+)&=\frac{\sum_{k=1}^{n_2}m_{j+k}v_{j+k}}{\sum_{k=0}^{n_2}m_{j+k}} \label{right}
+\end{align}
+for $n_1,n_2\geq 1$, according to \eqref{velo}. The right hand side of \eqref{left} is the slope of the line passing through $P_{j-n_1}$ and $P_{j}$, which is sharply bounded above by $R$, the slope of $T_i$; this follows from $P_j\in\Gamma(r)$ and the convexity of $r$. Similarly, the right hand side of \eqref{right} is the slope of the line passing through $P_{j}$ and $P_{j+n_2}$, which is sharply bounded below by $\tilde R$, the slope of $T_{i+1}$ (see Figure \ref{fig:pf}). Due to monotonicity of polygon slopes, we know $R\leq \tilde R$, and therefore $\dot\gamma_{j}(t+)\leq \dot\gamma_{j+1}(t+)$ as needed.
+
+\begin{center}
+    $\tau_0 = (1\; 2)(3\; 4)$, $\tau_1 = (1\; 3)(2\; 5)$, $\tau_2 = (1\; 4)(3\; 5)$, $\tau_3 = (2\; 3)(4\; 5)$
+\end{center}
+
+\begin{align*}
+    \tau_0 = (1\; 2)(3\; 4) \\
+    \tau_1 = (1\; 3)(2\; 5) \\
+    \tau_2 = (1\; 4)(3\; 5) \\
+    \tau_3 = (2\; 3)(4\; 5)
+\end{align*}
+
+
+Using the techniques in section \ref{sec:cuspqexp}, we may then take the q-expansion at the cusp $\gamma\infty = a/c$, which we may then put into [SECTION FOR KOEBE BALL] to give us the radius of the koebe ball around $0$. This is in q-coordinates, so we transform by 
+$$z = \frac{\log q}{2\pi i}$$
+This is now the neighborhood around $\infty$, so we further transform this by $\gamma$ acting on the upper half plane by linear fractional transformation (see background). This sends the point $\infty$ to $\gamma\infty=a/c$, as desired. This neighborhood becomes a circle in the upper half plane tangent to the cusp $\gamma\infty=a/c$ (see Figure \ref{fig:cuspball}). This circle is the neighborhood around the cusp that we will use in our flat atlas, so we want a way to explicitly compute what this circle looks like. We note here that a circle may be completely determined by its lowest point and its highest point. If we can get those two numbers, the rest of the circle follows. We already have the lowest point (it is the cusp $a/c$), so we just need to figure out the highest point, or \textit{apex} of the circle. \par
+
+Let $R_q$ be the radius of the Koebe ball in q-coordinates. Define $R_z \coloneqq  \frac{\log R_q}{2\pi i}$. Then the line $i=R_z$ is the  line in z-coordinates corresponding to the boundary of the Kobe ball in q-coordinates. We then want to find $z_0 = x+yi$ on this line s.t. $\gamma*z_0$ is the apex of the circle. This apex must occur when $Re(\gamma *z_0)=a/c$, so we do the calculation out using standard complex number simplifications (WORD BETTER,
+\begin{equation*}
+    \gamma*z_0 = \frac{az+b}{cz+d} = \frac{acx^2 + adx + bcx +bd + acy^2}{c^2 x^2 + 2cdx + d^2 + c^2 y^2} + \frac{- bcy + ady}{c^2 x^2 + 2cdx + d^2 + c^2 y^2}*i \\
+\end{equation*}
+We only care about the real part, so we separate it from the rest, set it to $a/c$ and solve for $x$, yielding:
+\begin{equation*}
+    x = \frac{-d}{c}
+\end{equation*}
+Therefore, we have $z_0 = -d/c + R_z i$ with $\gamma*z_0 = \gamma( -d/c + R_z i)$ being the apex of the circle we are looking for. We can then calculate the imaginary part of $\gamma*z_0$:
+\begin{equation*}
+    \operatorname{Im}(\gamma*z_0) = \frac{1}{c^2 R_z}
+\end{equation*}
+We then conclude that the diameter of the circle is $\frac{1}{c^2 R_z}$, so the radius is $\frac{1}{2 c^2 R_z}$. Remembering that $R_z = \frac{\log R_q}{2\pi i}$, we can write the circle as
+\begin{align*}
+    \text{radius} &= \frac{2\pi i}{c^2 \log R_q} \\
+    \text{center} &= \frac{a}{c}+\frac{2\pi i}{c^2 \log R_q}i
+\end{align*}
+
+To do so, we will first find a radius $r$ satisfying $\star$ for the point $q \coloneqq e^{2 \pi i z}$ in q-coordinates and then find the preimage of that circle in z-coordinates.
+
+Since it is an Abelian differential, $\omega$ takes the form $\omega = f(z) \ dz$ in some local coordinate $z$. By the Fundamental Theorem of Calculus, $F'_{z_0}(z_0) = f(z_0)$, so by the Invertible Function Theorem, there is a small disk around $z_0$ such that the period map is univalent if $f(z_0) \neq 0$. Hence, in this section, we talk about only the points where $f(z_0) \neq 0$; the treatment of the cases when $f(z_0) = 0$ is deferred to \S \ref{sec:coverZeros}. 
+
+%Applying Theorem \ref{thm:Landau}, we have that $G$ is univalent in the disk of radius \[r' := \frac{1}{M + \sqrt{M^2-1}}\] centered at $0$. Yet, $Rz+z_i$ is a biholomorphic map taking $B(0, r')$ to $B(z_0, Rr')$, so $F_{z_i}$ is univalent in the disk of radius $r := Rr'$ centered at $z_0$.
+
+\item Collision of $\alpha_1$ with $\alpha_2$ in $I$ $\Longleftrightarrow$ collision of $\beta$ with the hypotenuse in $T$.
+    \item Collision of $\alpha_1$ with left boundary in $I$ $\Longleftrightarrow$ collision of $\beta$ with left leg in $T$.
+    \item Collision of $\alpha_2$ with right boundary in $I$ $\Longleftrightarrow$ collision of $\beta$ with bottom leg in $T$.
+    
+    
+    \begin{align*}
+\text{Collision of } \alpha_1 \text{ with } \alpha_2 \text{ in } I &\Longleftrightarrow \text{collision of }\beta \text{ with the hypotenuse in } T \\
+\text{Collision of }\alpha_1 \text{ with left boundary in } I &\Longleftrightarrow \text{collision of }\beta \text{ with left leg in } T \\
+\text{Collision of } \alpha_2 \text{ with right boundary in }I &\Longleftrightarrow \text{collision of } \beta \text{ with bottom leg in }T
+\end{align*}

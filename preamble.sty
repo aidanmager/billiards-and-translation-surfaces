@@ -1,0 +1,86 @@
+\ProvidesPackage{preamble}
+
+\usepackage[utf8]{inputenc}
+%\usepackage{amsaddr}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\hypersetup{
+    colorlinks=False, %set true if you want colored links
+    linktoc=all,     %set to all if you want both sections and subsections linked
+    linkcolor=blue,  %choose some color if you want links to stand out
+}
+
+\usepackage{color, caption}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{linegoal}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\usepackage[margin=1in]{geometry} %Sets the margins
+\usepackage{enumitem}
+
+\usepackage{import}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsfonts}
+\usepackage{enumitem}
+\usepackage{wasysym}
+\usepackage{subcaption} % this package is giving an error - Paige
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric}
+\usepackage{theoremref}
+\usepackage{pgfplots}
+\pgfplotsset{
+    compat=newest
+}
+\usepackage{gensymb}
+\usepackage{mathrsfs}
+%\usepackage[nobysame]{amsrefs}
+\usetikzlibrary{external}
+%\tikzexternalize[prefix=Tikz2/] % activate and define figures/ as cache folder
+%\graphicspath{ {./images/} }
+
+% Bibliography stuff
+%\usepackage{import,biblatex}
+\usepackage[backend=biber,style=alphabetic,]{biblatex}
+%\usepackage{bibtex}
+\usepackage{listings}
+\addbibresource{bibliography.bib}
+
+% These are shortcut commands--you can write your own here.
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\sleg}[2]{\operatorname{SL}(#1;#2)}
+\newcommand{\acts}{\curvearrowright}
+\newcommand{\slr}{{\rm SL}_2(\R)}
+\newcommand{\slnr}{{\rm SL}_n(\R)}
+\newcommand{\glnr}{{\rm GL}_n(\R)}
+\newcommand{\glr}{{\rm GL}_2(\R)}
+\newcommand{\slz}{{\rm SL}_2(\Z)}
+\newcommand{\slnz}{{\rm SL}_n(\Z)}
+\newcommand{\cF}{\mathcal{F}}
+
+\newtheorem{thm}{Theorem}[chapter]
+\newtheorem{rmk}[thm]{Remark}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{conj}[thm]{Conjecture}
+%\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+%\newtheorem{defn}{Definition}
+%\newtheoremstyle{named}{}{}{\itshape}{}{\bfseries}{.}{.5em}{\thmnote{#3's }#1}
+%\theoremstyle{named}
+%\newtheorem{namedtheorem}[thm]{Theorem}
+
+\newtheorem{example}[thm]{Example}
+\newtheorem{question}[thm]{Question}

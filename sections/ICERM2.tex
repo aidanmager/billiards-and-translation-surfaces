@@ -1,0 +1,378 @@
+\section{Introduction} \label{cha:Eintro}
+Recall in Chapter \ref{cha:litreview} that we stated two equivalent definitions of a translation surface: 
+\begin{enumerate}
+    \item A collection of polygons in the plane with sides identified by translation (Definition \ref{defn:TranSurf})
+    \item A Riemann surface $X$ together with an Abelian differential $\omega$ (Definition \ref{defn:TranSurfRiemann}).
+\end{enumerate}
+
+The first arises naturally in the study of various dynamical systems (see chapter \ref{cha:ICERMR1}), and is easier to work with concretely. The second gives a complex analytic perspective, and illustrates the relationship between moduli spaces or strata of translation surfaces and the moduli spaces of Riemann surfaces.
+
+In general, it is quite difficult to go back and forth between these two definitions and the theory associated with them. In this chapter, we work towards bridging that divide. We use a third perspective as an intermediate between the two definitions:
+
+\begin{defn} \label{defn:TranSurfAtlas}
+(Third definition of translation surface) A \textbf{translation surface} is a closed topological surface $X$, together with a finite set of points $\Sigma$ and an atlas of charts $\C$ on $X \backslash \Sigma$ with the following properties:
+    \begin{enumerate}
+        \item The transition maps of the atlas are translations. (making it a flat atlas)
+        \item At each point $p_0$ of $\Sigma$ there is some $k>0$ and a homeomorphism of a neighborhood of $p_0$ to a neighborhood of the origin in the $2k+2$ half plane construction that is an isometry away from $p_0$.
+    \end{enumerate}
+\end{defn}
+
+\begin{figure}[b]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/CoverFinal.png}
+    \caption{The output of the main algorithm is a flat atlas that covers the surface $X(N)$.}
+    \label{fig:IntroFinalCover}
+\end{figure}
+
+Due to limits on the scope of this chapter, we only provide an algorithm bridging Definition \ref{defn:TranSurfRiemann} (Abelian differential) to Definition \ref{defn:TranSurfAtlas} (flat atlas). The remaining bridge from flat atlas to polygonal representation can be done using standard methods, which we leave to future work. With these considerations in mind, the key result of this chapter is given as the following theorem:
+
+\begin{thm} \label{thm:key-result}
+    There is an algorithm which takes in as input a level $N$, and the $q$-expansion $f(q)$ of a weight 2, level $N$ newform, and outputs an atlas of charts corresponding approximately to the translation surface $(X_0(N), \frac{f(q)}{2\pi i q}dq)$. 
+    
+    The neighborhoods in this atlas have the following property (henceforth referred to as the ``pull-tight" condition): if $p_1, p_2$ are points in the same neighborhood defined by some coordinate, the image of the path between $p_1, p_2$ under the period map can be defined using the image of points in the same coordinate.
+\end{thm}
+
+\noindent The algorithm proceeds by the following key steps:
+\begin{enumerate}
+    \item Compute a fundamental domain $\cF$ to represent the Riemann surface $X_0(N)$ on the complex plane.
+    \item Produce a list of all cusps $c \in \cF$, and compute neighborhoods of every $c$ with the ``pull-tight" condition.
+    \item Produce a list of zeroes of the 1-form $z \in \cF$, and compute a radius $r(z)$ such that $B(z, r(z))$ satisfies both the ``pull-tight" condition and the singularity condition in Definition \ref{defn:TranSurfAtlas}.
+    \item Create a function $r(p)$ such that if $p$ is not a zero or a cusp, $B(p, r(p))$ is an open ball satisfying the ``pull-tight" condition.
+    \item Cover $\cF$, except for everything covered by $B(c, r(c))$ for cusp $c$ and $B(z, r(z))$ for zero $z$, with neighborhoods $B_i$ such that $B_i = B(p_i, r(p_i))$ for some $p \in \cF$. This cover, along with charts defined by the period map, provide us with the desired flat atlas.
+\end{enumerate}
+
+See Figure \ref{fig:IntroFinalCover} for an example of what the output of the algorithm looks like.
+
+\section{Background} \label{sec:background}
+We first recall the upper half plane $\mathbb{H} \coloneqq \{z \in \C : \operatorname{Im}(z)>0 \}$, as well as define the congruence subgroup
+$$\Gamma_0(N) \coloneqq \left\{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in SL_2(\Z): c \equiv 0 \mod N \right\}$$
+Throughout this chapter, we refer to this $N$ as the \textit{level} of $\Gamma_0$. We then consider the quotient $\Gamma_0(N) \backslash \mathbb{H}$, denoted $Y(N)$. This may also be thought of as the fundamental domain, denoted $\cF$, of $\Gamma_0(N)$ acting on $\mathbb{H}$ by linear fractional transformations:
+\begin{equation} \label{eqn:LinFracTran}
+    \begin{pmatrix} a & b \\ c & d \end{pmatrix} \cdot z = \frac{az+b}{cz+d}
+\end{equation}
+with boundaries of $\cF$ identified. An example of $Y(N)=\Gamma_0(N) \backslash \mathbb{H}$ for $N=4$ and $N=40$ are given in Figure \ref{fig:Y(4,40)}. The domain $\cF$ described above is what we will continually refer to as ``z-coordinates".
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/Gamma0(4)FD.png}
+  \caption{$Y(4)$.}
+  \label{fig:Y(2)}
+\end{subfigure}%
+\begin{subfigure}{.5\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{images/Gamma0(40)FD.png}
+  \caption{$Y(40)$.}
+  \label{fig:Y(40)}
+\end{subfigure}
+\caption{$Y(N)=\Gamma_0(N) \backslash \mathbb{H}$ for $N=4$ (left) and $N=40$ (right).}
+\label{fig:Y(4,40)}
+\end{figure}
+
+We may then compactify $Y(N)$ into a compact Riemann surface by including a finite number of points located at the \textit{cusps} (see pg 31-33 of \cite{CompAspects} for further explanation). We denote this compact Riemann surface $X(N)$, and is called the \textit{modular curve} associated with $\Gamma_0(N)$. By convention, the genus of $X(N)$ is also called the genus of $\Gamma_0(N)$.
+\begin{defn}
+A \textbf{cusp} is a point at $\infty$ or on the real line on the boundary of a fundamental domain (up to an action of $\Gamma_0(N)$).
+\end{defn}
+Once we include the point $\infty$, we no longer have well defined neighborhoods around each point. Namely, we do not have a well defined neighborhood around $\infty$. To remedy this, we use the following change of coordinates:
+\begin{equation} \label{eqn:qcoord}
+    q=e^{2 \pi i z}
+\end{equation}
+for every $z\in \mathbb{H} \cup \{\infty\}$. This converts our half plane $\mathbb{H}$ to the unit circle in the complex plane, as pictured in Figure \ref{fig:qCoord}. The image of $\mathbb{H}$ under this transformation is what we will continually refer to as ``q-coordinates". One may think of $q(z)$ as a function that sends points in ``z-coordinates" to their corresponding point in ``q-coordinates". Note that points very close to the real line in ``z-coordinates" will be very close to the boundary of the circle in ``q-coordinates". In particular, the real line in ``z-coordinates" is exactly the boundary of the circle in ``q-coordinates". Also note that the circle in ``q-coordinates" is centered at $q(\infty)=0$.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=6cm]{images/Qcoord.png}
+    \caption{The upper half plane $\mathbb{H}$ under the transformation $q=e^{2 \pi i z}$ shaded in grey.}
+    \label{fig:qCoord}
+\end{figure}
+
+%\begin{figure}[t]
+%\centering
+%\begin{subfigure}{.5\textwidth}
+%  \centering
+%  \includegraphics[width=.8\linewidth]{images/ZcoordColor.png}
+%  \caption{A rainbow line in ``z-coordinates"}
+%  \label{fig:rainbowZ}
+%\end{subfigure}%
+%\begin{subfigure}{.5\textwidth}
+%  \centering
+%  \includegraphics[width=.69\linewidth]{images/QcoordColor.png}
+%  \caption{The same rainbow line in ``q-coordinates"}
+%  \label{fig:rainbowQ}
+%\end{subfigure}
+%\caption{A rainbow line in $\mathbb{H}$ before and after the transformation $q=e^{2 \pi i z}$.}
+%\label{fig:rainbowZQ}
+%\end{figure}
+
+Next, we consider the Abelian differential $\omega$ associated with a \textit{newform} of $X(N)$. For our purposes, this is a weight $2$, level $N$ \emph{newform}. We now have a compact Riemann surface $X(N)$ and an Abelian differential $\omega$, so by Definition \ref{defn:TranSurfRiemann}, we in fact have a translation surface $(X(N),\omega)$. The ultimate goal for this project is to convert our translation surface $(X(N), \omega)$ under Definition \ref{defn:TranSurfRiemann} to a polygonal representation under Definition \ref{defn:TranSurf}. Once we have a collection of polygons, we may then compute the orbit closure under $\slr$. However, to get to the polygonal definition, we must first convert to the flat atlas definition, as in Definition \ref{defn:TranSurfAtlas}.
+
+\noindent \textbf{Note:} A \emph{newform} is a specific type of modular form. A modular form is at its core a holomorphic function satisfying additional properties. For our purposes, we use the fact that a newform is holomorphic to say it is infinitely differentiable at every point, so we may construct a Fourier expansion.
+
+%For our purposes,he best definition to explore the orbit closure of a translation surface under $\slr$ is Defintion \ref{defn:TranSurf}, ``polygons with sides identified", since they are polygons in $\C$ and $\slr$ is acting on the upper half plane $\mathbb{H} \subset \C$. As such, this chapter focuses on our work to convert our translation surface of the form $(X, \omega)$ to a collection of polygons with sides identified. 
+\section{Finding Zeros of q-Expansions} \label{sec:findingzeros}
+\begin{defn} \label{defn:q-exp}
+Given a newform, the \textbf{q-expansion} $f(q)$ at a cusp of width $w$ is a Fourier expansion of the form
+\begin{equation*}
+    f(q) \coloneqq \sum_{k=0}^{\infty} a_k q^{k/w}
+\end{equation*}
+where $q=e^{2 \pi i z}$ is the transformation stated in equation \ref{eqn:qcoord}.
+\end{defn}
+\noindent \textbf{Note:} Unless stated otherwise, the q-expansion is presumed to be taken at the cusp $\infty$, which has width 1. Furthermore, the q-expansion at $\infty$ will be referred to as the \textit{standard} q-expansion.
+
+\vspace{0.2cm}
+Thus, our Abelian differential $\omega$ can be expressed in terms of its q-expansion at $\infty$:
+$$\omega = \frac{f(q)}{2\pi iq}dq.$$
+As explained in \S \ref{sec:TranSurf}, zeros of $\omega$ correspond to cone points in the polygonal representation. This suggests that we may have to deal zeros of $\omega$ in a special way. As discussed in \S \ref{sec:background}, the Abelian differential $\omega$ for $X(N)$ is a weight $2$, level $N$ newform on $\Gamma_0(N)$, which we may then take the \textit{q-expansion} of. Thus, our initial goal explored in this section is to answer this question: \textbf{What are the zeros of the q-expansion of a weight 2, level N newform?}.
+
+A good place to start is to know how many zeros we are looking for. This is relatively easy, since Equation \ref{eqn:genus} tell us for a genus $g$ surface, there will be $2*g-2$ zeros of the associated Abelian differential. The following line of code in Sage gives us the genus of $\Gamma_0(N)$:
+\begin{verbatim}
+    Gamma0(N).genus()
+\end{verbatim}
+
+Let $f(q)$ be the q-expansion in Definition \ref{defn:q-exp}. It is not computationally tractable to directly compute the zeros $f(q)$. This is because it is a power series, so by definition, it is a polynomial of infinite degree. Instead, our strategy is to find a polynomial approximation of $f(q)$. We will take this approximation to $n$ terms, leaving us with an $n$ degree polynomial:
+$$f_n(q) \coloneqq \sum_{k=0}^{n} a_k q^{k/w}.$$
+
+\begin{rmk}
+\label{rem:remainder}
+We have $f(q) = f_n(q) + R_n(q)$ for some remainder term $R_n(q)=\sum_{k=n+1}^{\infty} a_k q^{k/w}$. Then, given a point $q$ with $|q|<M$ for some $M<1$, we aim to bound the remainder term $|R_n(q)|$:
+\begin{equation}
+    |R_n(q)| \leq \sum_{k=n+1}^{\infty} |a_k q^k| \leq \sum_{k=n+1}^{\infty} |a_k| {M}^k \leq \sum_{k=n+1}^{\infty} c*k^{2/3} {M}^k \leq \sum_{k=n+1}^{\infty} c*{M}^{k/3} = \frac{c*{M}^{n/3}}{1-{M}^{2/3}}
+    %(c_n*(big_R^(M/3)))/(1-(big_R^(2/3)))
+\end{equation}
+for a constant $c$ with $|a_k|<c*k^{2/3}$ and sufficiently large $n$. Through experimentation, we found $c=2$ and $n \geq 400$ to suffice. Smaller values of $n$ often worked, but we say $n \geq 400$ to be safe.
+\end{rmk}
+
+\begin{rmk}
+The domain of the q-expansion $f_n(q)$ is in q-coordinates. However, our covering is happening in z-coordinates, so we will often write $f_n(q(z))$ to be $f_n$ in z-coordinates where $q(z)=e^{2\pi i z}$.
+\end{rmk}
+
+As we proceed, we quickly run into a problem. That is, when we go to compute the zeros of $f_n(q(z))$, the Fundamental Theorem of Algebra tells us there will be $n$ zeros in $\C$, counting multiplicity. So when we take $n$ to be big, we get many more zeros than desired. We can alleviate this problem slightly by requiring our zeros to be contained in $\cF$. An example of this with level $40$ is shown in Figure \ref{fig:ManyZeros}.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{.5\textwidth}
+    \centering
+    \includegraphics[width=.8\linewidth]{images/AllZeros.png}
+    \caption{All $400$ zeros of $f_{400}(q(z))$.}
+    \label{fig:AllZeros}
+\end{subfigure}%
+\begin{subfigure}{.5\textwidth}
+    \centering
+    \includegraphics[width=.8\linewidth]{images/FDZeros.png}
+    \caption{The $22$ zeros of $f_{400}(q(z))$ contained in $\cF$.}
+    \label{fig:FDZeros}
+\end{subfigure}
+\caption{The zeros of $f_{400}(q(z))$ as an approximation to a weight $2$ level $40$ newform before and after removing the ones not in $\cF$ ($\cF$ given in Figure \ref{fig:Y(40)}).}
+\label{fig:ManyZeros}
+\end{figure}
+
+This makes things a bit better, but we often still have too many zeros. For example, Sage tells us $\Gamma_0(40)$ has genus 3, so Equation \ref{eqn:genus} tells us there should be 4 total zeros. But as seen in Figure \ref{fig:FDZeros}, there are 22 zeros in $\cF$. So to find the correct zeros, we introduce Rouche's Theorem:
+
+\begin{thm}[Rouche's Theorem]
+    For any two complex-valued functions $f$ and $g$ holomorphic inside some region $K$ with closed contour $\partial K$, if $|g(z)| < |f(z)|$ on $\partial K$, then $f$ and $f + g$ have the same number of zeros inside $K$, where each zero is counted as many times as its multiplicity.
+\end{thm}
+
+\noindent Thus, the strategy is as follows: For each zero $z_0$ of $f_n(q(z))$, use the upper bound for $|R_n(q(z))|$ given in Remark \ref{rem:remainder} to find the minimum radius $r$ such that 
+\begin{equation} \label{eqn:RoucheIneq}
+    |R_n(q(z))|<|f_n(q(z))| \; \; \; \; \; \; \text{for z on} \; \partial B(z_0, r).
+\end{equation} 
+Then Rouche's Theorem tells us there must be a zero of $f(q(z))=f_n(q(z))+R_n(q(z))$ in $B(z_0, r)$. If the radius is small enough that $B(z_0, r)\subset \cF$, then we know we have found a true zero of the q-expansion $f(q(z))$. The size of $n$ comes into play here. As $n$ gets bigger, $|R_n|$ gets smaller, so a smaller radius holds for Equation \ref{eqn:RoucheIneq}. In the example of level $40$, using $n=400$ resulted in radii getting as small as $10^{-12}$, a negligible amount in Sage (which is accurate to $10^{-14}$). Thus, for the points with radii this small, we can confidently say that they are in fact the true zeros of $f(q(z))$ we are after.
+
+\section{Finding Radii for Covering}
+Our next step is to construct a function that takes in a point $z \in X$ and outputs a radius $r$ such that the open ball $B(r, z)$ satisfies the ``pull-tight" condition as stated in Theorem \ref{thm:key-result}. As before, let $\Sigma$ be the set of singularities in $X$ (zeros of $\omega$). We first start with the radius of \textit{univalence}.
+
+\subsection{Radius of Univalence} \label{sec:radUniv}
+\begin{defn}
+A holomorphic function on an open subset of the complex plane is called \textbf{univalent} if it is injective.
+\end{defn}
+
+For any $z_0 \in X \backslash \Sigma$, we define the period map 
+$$F_{z_0}(z) := \int_{z_0}^z \omega.$$ 
+
+We seek to find a radius of univalence for each point $z_0 \in \cF$. As such, we introduce a result from Landau:
+
+\begin{thm}[Landau] \label{thm:Landau} \cite{landau}
+    Let $f$ be an analytic function on the unit disk $\mathbb{D}$ such that $f(0) = 0$ and $|f(z)| < M$ for all $z \in \mathbb{D}$. Then, $f$ is univalent in the disk centered at $0$ with radius \[r = \frac{1}{M + \sqrt{M^2 - 1}}.\]
+\end{thm}
+
+We now give a method that leverages Theorem \ref{thm:Landau} to compute a radius $r$ such that $F_{z}$ is univalent in $B_r(z)$. Refer to this $r$ as a radius of univalence for $F_{z}$ at $z$.
+
+\begin{lem} \label{lem:univalence}
+Pick some $R>0$ and fix some $z_0$.  Define $G(z) := F_{z_0}(Rz + z_0)$ and restrict the domain of $G$ to the unit disk $\mathbb{D}$. Let $M$ be the maximum value of $G$ on the boundary of the disk $\partial \mathbb{D}$. Then, \[r := \frac{R}{M + \sqrt{M^2-1}}\] is a radius of univalence for $F_{z_0}$ at $z_0$.
+\end{lem}
+
+\begin{proof}
+By the Maximum Modulus Principle, there exists $M$ with $|G(z)| \leq M$ on $\mathbb{D}$. Apply Theorem \ref{thm:Landau} to $G$ to get a radius of univalence $r$ for $G$. $Rz+z_0$ is a biholomorphic map taking $B(0, r')$ to $B(z_0, Rr')$, so $F_{z_0}$ is univalent in the disk of radius $r := Rr'$ centered at $z_0$.
+\end{proof}
+
+Thus, for any $z_0 \in X \backslash \Sigma$, we can use Proposition \ref{lem:univalence} to get a radius $r_{univ}$ such that $F_{z_0}$ is univalent in the ball $B(z, r_{univ})$.
+
+\subsection{``Pull-tight" Condition} \label{sec:pullTight}
+Balls where the period map is univalent would suffice to produce a flat atlas, but would not be very conducive to converting from the atlas of charts into a polygonal picture. For this, we want to use balls such that the convex hull of the image of the ball (under the period map) lies  entirely inside the image of a univalent ball. This would imply that the images of any paths inside the ball can be tightened into a straight path under the image of the period map. Thus, we use the following Lemma from Apisa to give us such a radius from the radius of univalence found in \S \ref{sec:radUniv}:
+
+\begin{lem} \label{lem:CovexHull}
+    Suppose $r_{univ}$ is a radius of univalence for the period map $F(z) - F(z_0)$ around the point $z_0$. Take $r_{max}$ and $r_{min}$ to be the maximum and minimum values of the absolute value of the period map across points on the boundary of the ball $B(z_0, r_{univ})$, respectively. Let 
+    $$r' = r_{univ}\frac{r_{min}}{r_{max}}.$$ 
+    Then the image of the ball $B(z_0, r')$ under the period map has convex hull entirely inside of the image of the ball $B(z_0, r_{univ})$.
+\end{lem}
+\begin{proof}
+    Define the map $g: B(z_0, r_{univ}) \to \mathbb{D}$ by
+    $$g(z) = \frac{z-z_0}{r_{univ}}.$$
+    
+    This map is a bijection, so we have an induced map $f: \mathbb{D} \to \mathbb{C}$ such that $f(w) = F_{z_0}(g^{-1}(w)))$. This map is the composition of the period map with a linear transform, and is thus holomorphic. Note that $f(0) = F_{z_0}(z_0) = 0$. Thus, by Schwarz's lemma,
+    
+    $$|f(w)| \le |w|\max_{w \in \mathbb{D}} f(w).$$
+    
+    But also we have,
+    $$\max_{w\in\mathbb{D}} f(w) = \max_{z \in B(z_0, r_{univ})} F_{z_0}(z) = \max_{z \in \partial B(z_0, r_{univ})} F_{z_0}(z) = r_{max}.$$
+    
+    Now, suppose $z \in B\left(z_0, r_{univ}\frac{r_{min}}{r_{max}}\right)$. Then we have $|z-z_0| \le r_{univ}\frac{r_{min}}{r_{max}}$, and thus
+    \[|g(z)| = \frac{|z-z_0|}{r_{univ}} < \frac{r_{min}}{r_{max}}.\]
+    
+    Therefore, 
+    $$|F_{z_0}(z)| = |f(g(z))| \leq |g(z)| \max_{w\in\mathbb{D}} f(w)  < r_{max}\frac{r_{min}}{r_{max}} = r_{min}.$$
+    
+    This implies that $F_{z_0}(z) \in B(0, r_{min})$. So the image of the ball $B\left(z_0, r_{univ}\frac{r_{min}}{r_{max}}\right)$ is a subset of $B(0, r_{min})$. But then the convex hull of the ball must also lie inside this ball, and so it lies inside the image of $B(z_0, r_{univ})$.
+\end{proof}
+
+\begin{rmk}
+    Proposition \ref{lem:CovexHull} above uses the fact that the period map $F_{z_0}(z)$ has the domain of z-coordinates. However, in practice, we use the q-expansion at $\infty$ (in q-coordinates) to approximate the period map. As a result, the results in this section are theoretically sound, but some extra steps are needed to implement this technique into code. To save space, the extra steps are omitted.
+\end{rmk}
+
+\subsection{Dealing With Zeros} \label{sec:coverZeros}
+Let $\zeta$ be a zero of $\omega$ of order $k$. Following the construction from \cite[Proposition 1.4]{WrightSurvey}, we can define a local coordinate $z$, \[ z := \sqrt[k+1]{\int_0^{\zeta} f(t) dt}. \]
+
+So, instead of finding a radius of a ball centered at $\zeta$ in which the period map $F_\zeta$ is univalent, we would like to find a radius of univalence around $\zeta$ for the $k+1$ root of our period map, as above. To save space, details on taking the $k+1$ root are omitted here, but can be found in \cite{WrightSurvey}.
+
+In our flat atlas, this means that the ball around our zero will be taken to a half-moon construction (Figure \ref{fig:half_moon}) which gives a flat representation for the angle around the cone point that corresponds with the zero. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/Half Moon.png}
+    \caption{A half moon construction with 4 half planes. A neighbourhood of any zero of order 1 is isometric to a neighbourhood of 0 in this picture \cite[Figure 1.1]{WrightSurvey}.}
+    \label{fig:half_moon}
+\end{figure}
+
+\subsection{Dealing With Cusps} \label{sec:cuspnbhds}
+To deal with covering cusps, we first need to discuss how to take the q-expansion at a cusp other than $\infty$. We need this because in our standard q-expansion at $\infty$, the radius of convergence is an open ball of radius 1 centered at 0. However, the cusps lie on the boundary of this ball, so the standard q-expansion will fail at these cusps. As such, we proceed to take the q-expansion at a given cusp:
+
+A cusp $a/c$ on the real line can be written as $\gamma\infty$ for $\gamma=\begin{pmatrix}a & b \\ c & d\end{pmatrix} \in SL_2(\Z)$. Notice there are infinite choices for $b, d$. Put 
+$$Q = \frac{N}{gcd(N,c)}$$
+We can then normalize our choice of $b$ and $d$ by requiring
+\begin{center}
+    $a\equiv 1 \mod N/Q$, and $b \equiv 1 \mod Q$
+\end{center}
+(See \cite{CompAspects} pg 150 for further reasoning behind this normalization).
+Thus, given a cusp $a/c$, we may explicit compute $b=1+ k Q$ up to a multiple $k$ of $Q$. We can then use the fact that $\gamma \in \slr$ to give us $d$. We then define the \textit{width} of $a/c$ to be the smallest integer $w$ such that $\begin{pmatrix}1 & w \\ 0 & 1\end{pmatrix} \in \gamma^{-1}\Gamma_0(N) \gamma$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.4\textwidth]{images/CuspNeighLvl40.png}
+    \caption{Circle tangent to the cusp $1/10$; level $=40$, $R_q=0.0001$.}
+    \label{fig:cuspball}
+\end{figure}
+
+We know that applying the mobius transformation $\gamma$ sends lines to circles or other lines. The line with constant height can be treated as a circle tangent to $\infty$, and thus applying $\gamma$ sends it to a circle tangent to $\gamma\infty = a/c$.
+
+Therefore, we can transform the neighbourhood around $\gamma\infty$ in the fundamental domain to the neighbourhood of $\infty$ with width $w$ by the mobius transform $\gamma^{-1}$. Now, define the $q^{1/w}$ transformation to be
+$$q^{1/w}(z) = \exp\left( \frac{2\pi i}{w}z \right).$$
+Note that this transforms the neighbourhood around $\infty$ of width $w$ into a disk around 0 with radius less than 1. Thus we have a sequence of transformations taking a neighbourhood of $\gamma\infty$ to the $q$-disk. Performing a Fourier expansion in $q$-coordinates, we obtain a $q$-expansion around $\gamma\infty$. Then using the procedures in \S \ref{sec:coverZeros}, \S \ref{sec:radUniv}, and \S \ref{sec:pullTight}, we can find the proper covering radius around $0$ in q-coordinates.
+
+We then have a circle of radius $R_q$ around $0$ in q-coordinates. In z-coordinates, this is the line $i=R_z$ where $R_z={\log(R_q)}/{2\pi i}$. This is a circle ``tangent" to $\infty$, so as mentioned above, applying $\gamma$ sends the line $i=R_z$ to a circle tangent to the cusp $\gamma \infty = a/c$, as desired. Thus, we seek to find the center and radius of the resulting circle. Since it is a circle tangent to the cusp $a/c$, finding the ``apex" of the circle will give us both the center and radius (the height of the apex is the diameter of the circle). Let $z_0=x+yi$ be the point such that $\gamma z_0$ is the apex of the circle. Expanding $\gamma z_0$, we see
+\begin{equation*}
+    \gamma z_0 = \frac{az+b}{cz+d} = \frac{acx^2 + adx + bcx +bd + acy^2}{c^2 x^2 + 2cdx + d^2 + c^2 y^2} + \frac{- bcy + ady}{c^2 x^2 + 2cdx + d^2 + c^2 y^2}*i.
+\end{equation*}
+The apex must occur when $\operatorname{Re}(\gamma z_0)=a/c$, so we take the real part, set it to $a/c$, and solve for $x$, yielding
+\begin{equation*}
+    x = \frac{-d}{c}.
+\end{equation*}
+Therefore, we have $z_0 = -d/c + R_z i$ with $\gamma z_0$ being the apex of the circle. Thus, the diameter of the circle is given by the imaginary part of $\gamma z_0$:
+\begin{equation*}
+    \operatorname{Im}(\gamma* z_0) = \frac{1}{c^2 R_z}.
+\end{equation*}
+We then conclude that the diameter of the circle is $\frac{1}{c^2 R_z}$, so the radius is $\frac{1}{2 c^2 R_z}$. We then write the circle as
+\begin{equation*}
+    \text{center} = \frac{a}{c}+\frac{1}{2 c^2 R_z}i, \; \; \; \; \; \;
+    \text{radius} = \frac{1}{2 c^2 R_z}.
+\end{equation*}
+
+\section{The Covering Algorithm} \label{sec:covering-algorithm}
+The purpose of this section is to provide an algorithm that will be used to cover the fundamental domain with balls satisfying the ``pull-tight" condition (as described in \S \ref{sec:pullTight}). The algorithm has the following inputs and outputs:
+\begin{itemize}
+    \item INPUT: A level $N$, precision $p$ to which we take the q-expansion of our weight $2$, level $N$ newform, and a list of zeros of the newform (as calculated in \S \ref{sec:findingzeros}).
+    \item OUTPUT: A list of 2-tuples (center, radius) of open balls that form an open cover of the fundamental domain $\Gamma_0(N) \backslash \mathbb{H}$ and satisfy the ``pull-tight" condition. This list will be organized into balls containing cusps, balls containing zeros, and balls not containing zeros or cusps (referred to as normal neighborhoods).
+\end{itemize}
+
+We will employ the following notation and function. Let $U$ be the open cover generated by the algorithm. Let $r:\C \to \R^+$ be the function that takes in a point $z\in \cF$ and returns a radius $r(z)$ such that the open ball $B(z, r(z))$ satisfies property the ``pull-tight" condition. Let $\Psi \colon (\C \times \R^+) \times \C \to \C$ be the function that maps a circle (expressed as a 2-tuple (center, radius)) and a point $z$ within the circle to the point on the right boundary of the circle on the same horizontal line as $z$ (as pictured in Figure \ref{fig:MoveToEdge}). If the point is not contained in the circle, then $\Psi$ is the identity function. 
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.45\linewidth]{images/MoveToEdgeFunctionImplicit.png}
+    \caption{The function $\Psi$ sends the point $z_0$ to the point $z_0'$ on $\partial B(a+bi, r)$.}
+    \label{fig:MoveToEdge}
+\end{figure}
+
+\begin{prop}
+For a circle of radius $r$ centered at $a+bi$ and a point $z=x+yi$, $\Psi$ is given by: 
+\begin{equation}
+    \Psi((a+bi, r), z) = \begin{cases}
+        a+ \sqrt{r^2 - (y-b)^2} + yi &\text{if $z \in B(a+bi, r)$}\\ %is contained in the circle
+        z &\text{otherwise}
+        \end{cases}
+\end{equation}
+\end{prop}
+
+The algorithm then works by the following:
+
+\begin{enumerate}
+    \item Use the following line of code in Sage to compute $\cF$:
+    \begin{verbatim}
+        FareySymbol(Gamma0(N)).fundamental_domain()
+    \end{verbatim}
+    \item For each $z_0$ in the list of zeros, use the techniques in \S \ref{sec:coverZeros} to calculate the desired ball around $z_0$ and put it in $U$.
+    \item Use the following command in Sage to retrieve the location of each cusp in $\cF$.
+    \begin{verbatim}
+        FareySymbol(Gamma0(N)).fractions()
+    \end{verbatim}
+    Then use techniques from \S \ref{sec:cuspnbhds} to find circles tangent to each cusp (as in Figure \ref{fig:cuspball}) and put them in $U$. Note the neighborhood of $\infty$ is the line $i=r_{\infty}$. $U$ now looks something like in Figure \ref{fig:FDtoCover}.
+    \begin{figure}[h]
+        \centering
+        \includegraphics{images/FDtoCover.png}
+        \caption{Level = 40. Neighborhoods of cusps and zeros shown in purple and red, respectively.}
+        \label{fig:FDtoCover}
+    \end{figure}
+    \item Calculate the geodesics of the bottom edge of $\cF$. These geodesics are the upper half of circles centered on the real line, so we store them as 2-tuples (center, radius). Denote the set $W$. An example of code that could be used is as follows:
+    \begin{verbatim}
+        W = []
+        cusps = FareySymbol(Gamma0(N)).fractions()
+        for pt1, pt2 in zip(cusps, cusps[1:]):
+            center = (pt1 + pt2) / 2
+            radius = (pt2 - pt1) / 2
+            W.append((center, radius))
+    \end{verbatim}
+    \item Create the function $r(z)$ using Lemma \ref{lem:univalence} and Lemma \ref{lem:CovexHull} that will be used to cover all points that are not cusps or zeros.
+    \item We now work to construct the ``normal" neighborhoods in our covering. We do this by traversing $\cF$ with a point, denoted $z_T$, and adding the open ball $B(r(z_T), z_T)$ to $U$ if $z_T$ is not already contained in an element of $U$. As such, we initialize $z_T=r_{\infty}i$. Then replace $z_T$ with $\Psi(C, z_T)$ for every circle $C \in U \cup W$. Keep doing this until $\Psi(C,z_T) = z_T$ for every $C \in U \cup W$. In other words, we keep moving $z_T$ to the right until $z_T$ is no longer contained in any circle. Once $z_T$ is not contained in any circle, we add $B(z_T, r(z_T))$ to $U$ and move $z_T$ to the right by $r(z_T)$. Repeat this until $z_T$ is no longer in $\cF$. After this step, $U$ will look something like Figure \ref{fig:CoverPt1}. \label{item:first}
+    \begin{figure}[h]
+        \centering
+        \includegraphics{images/CoverPt1.png}
+        \caption{New neighborhoods in $U$ after one traverse in blue.}
+        \label{fig:CoverPt1}
+    \end{figure}
+    \item The next step is to repeat the traverse in step 3 at a slightly lower height. We first calculate that new lower height. Let $V$ be the set of all intersection points of circles in $U$ that are not contained in $U$. As an example, points in $V$ after the first traverse are shown in Figure \ref{fig:CoverInterGood}. Let $k$ be the height of the current traverse. Define
+    $$\Delta i \coloneqq \text{min}\{ k-\text{Im}(z) \colon z \in V \text{ and } \text{Im}(z)<k \}$$
+    to be the minimum distance we must travel down from $i=k$ to be on the same horizontal line as an element of $V$. We then set $z_T = (k-\Delta i )i$ and repeat step \ref{item:first}. \label{item:repeat}
+    \begin{figure}[h]
+        \centering
+        \includegraphics{images/CoverInterPtGood.png}
+        \caption{Points in $V$ after the first traverse in black.}
+        \label{fig:CoverInterGood}
+    \end{figure}
+    \item Repeat steps \ref{item:first} and \ref{item:repeat} until $z_T$ reaches the real line. This gives us a final $U$, such as in Figure \ref{fig:CoverFinal}.
+    \begin{figure}[h]
+        \centering
+        \includegraphics{images/CoverFinal.png}
+        \caption{Final $U$ for $\text{level}=40$ with 437 total circles.}
+        \label{fig:CoverFinal}
+    \end{figure}
+\end{enumerate}

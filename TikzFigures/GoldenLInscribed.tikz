@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=1.4]
+    \draw (0,0) -- (1.61803, 0) -- (1.61803^2, 0) -- (1.61803^2, 1.61803) -- (1.61803, 1.61803) -- (1.61803, 1.61803^2) -- (0, 1.61803^2) -- (0, 1.61803) -- (0,0);
+    \draw [red] (1.61803, 0) -- (1.61803^2, 0) -- (1.61803, 1.61803) -- (0, 1.61803^2) -- (0, 1.61803) -- (1.61803, 0);
+    \filldraw[red] (0, 1.61803+0.5) circle (2pt) node[anchor=west] {1};
+    \filldraw[red] (1.61803/2, 1.61803+0.5) circle (2pt) node[anchor=west] {2};
+    \filldraw[red] (1.61803/2, 1.61803/2) circle (2pt) node[anchor=west] {3};
+    \filldraw[red] (1.61803+0.5, 1.61803/2) circle (2pt) node[anchor=west] {4};
+    \filldraw[red] (1.61803+0.5, 0) circle (2pt) node[anchor=south] {5};
+\end{tikzpicture}  %golden L

@@ -1,0 +1,171 @@
+\section{Basic Mechanics of Mathematical Billiards}
+The mechanics of mathematical billiards are very close to what one would expect from billiards in real life. To begin, we need a domain (billiard table) and a point-mass (billiard ball). There is some freedom of choice here. For instance, we can define our domain to be the real line, as we do in Chapter \ref{cha:WXML}. This leaves us with an infinitely long 1-dimensional billiard table. Alternatively, we can define our domain to be polygonal, such as a pentagon, which we will do in Chapter \ref{cha:ICERMR1}. This gives us boundaries on our space, and we define a collision with the boundary to be elastic and for the angle of incidence to equal the angle of reflection (see Figure \ref{fig:BilliardReflection}). All that is to say, a billiard ball colliding with a boundary behaves exactly how one would expect in real life. Unless stated otherwise, the domain is presumed to be a polygon of finite area. 
+
+\begin{figure}[h]
+    \centering
+    \input{TikzFigures/BilliardCollision.tikz}
+    %\includegraphics[width=0.34\textwidth]{images/BilliardReflection.png}
+    \caption{An elastic collision with the boundary in a square billiard table.}
+    \label{fig:BilliardReflection}
+\end{figure}
+
+\begin{defn}
+    Given a domain and a point-mass, a \textbf{trajectory} is the path the point-mass takes as it moves through the domain.
+\end{defn}
+
+As with most math related to billiards, we will be neglecting any sort of friction. As a result, when a point-mass moves in a direction with a given velocity, it will keep doing so until it collides with another point-mass or a boundary. For further detail on the physical mechanics of mathematical billiards, see \cite{BilliardsSerge}.
+
+\section{Periodic Trajectories}
+\begin{defn}
+\label{defn:periodic}
+    A trajectory is \textbf{periodic} if it forms a closed loop.
+\end{defn}
+
+Given a polygonal billiard table, a natural question to ask is, does this table contain a periodic trajectory? This question has been studied and answered for a number of shapes. For instance, it was shown in \cite{triangle} that every triangle whose largest angle is less that $112.3\degree$ has a periodic trajectory. It was also shown by Masur in \cite{masur} that every \textit{rational polygon} has countably many periodic paths. For any \textit{regular polygon}, it is quite easy to find a periodic trajectory; the path connecting the midpoints of any two edges extends to a periodic trajectory (see Figure \ref{fig:SquareHexagonPeriodic}).
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=.7\linewidth]{images/SquareHexagonPeriodicPath.png}
+    \caption{A periodic path on the square and regular hexagon billiard tables.}
+    \label{fig:SquareHexagonPeriodic}
+\end{figure}
+
+\begin{defn}
+    A \textbf{rational polygon} is a polygon whose angles are all rational multiples of $\pi$ radians.
+\end{defn}
+
+%\begin{defn}
+%    A \textbf{regular polygon} is a polygon whose sides all have the same length and angles all have the same measure.
+%\end{defn}
+
+Consider the square billiard table. Periodic directions in this surface are those with rational slope. That is, those that can be written $a/b$ for integers $a,b$. As a result, there are infinitely many unique periodic trajectories within the square. In fact, only directions with irrational slope are not periodic. (See \cite{OldDL} for more detail).
+
+\section{Unfolding Billiard Tables into Translation Surfaces}
+\label{sec:unfolding}
+Observing a trajectory in a billiard table can sometimes be tricky; every collision with the boundary sends the trajectory off in a different direction. As such, we employ a technique called \textit{unfolding}. To illustrate how this works, we consider the square billiard table. To see what is going on, we assign each side a unique letter and draw in a periodic trajectory (Figure \ref{fig:Unfolding1}). We then reflect the square about the top side. This gives us a rectangle (Figure \ref{fig:Unfolding2}), which we then reflect about the right side, giving us a square again (Figure \ref{fig:Unfolding3}). We can then see that the top and bottom sides of this new square are the same letter (`d'). Additionally, the left and right sides are the same letter (`a'). We then say we identify sides of the same letter, meaning the sides labeled `d' are the same side, and the sides labeled `a' are the same side. As a consequence, if our billiard ball hits the top of Figure \ref{fig:Unfolding3}, it will reappear at the bottom the same distance over and keep traveling in the same direction. This means our billiard ball will always travel in the same direction, making its trajectory far easier to study. This unfolding works for all \textit{rational polygons} \cite{MasurRational}.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{.24\textwidth}
+  \centering
+  \input{TikzFigures/Unfold1.tikz}
+  %\includegraphics[width=.8\linewidth]{images/Unfolding1T.png}
+  \caption{Square billiard table.}
+  \label{fig:Unfolding1}
+\end{subfigure}%
+\begin{subfigure}{.24\textwidth}
+  \centering
+  \input{TikzFigures/Unfold2.tikz}
+  %\includegraphics[width=.8\linewidth]{images/Unfolding2T.png}
+  \caption{Unfolded half way.}
+  \label{fig:Unfolding2}
+\end{subfigure}
+\begin{subfigure}{.45\textwidth}
+  \centering
+  \input{TikzFigures/Unfold3.tikz}
+  %\includegraphics[width=.8\linewidth]{images/Unfolding3T.png}
+  \caption{Fully unfolded into a translation surface.}
+  \label{fig:Unfolding3}
+\end{subfigure}
+\caption{The unfolding of a square billiard table.}
+\label{fig:SquareUnfolding}
+\end{figure} 
+
+This kind of surface with side identifications is called a \textit{translation surface}.
+
+\section{Translation Surfaces} \label{sec:TranSurf}
+We now review some terms and facts about translation surfaces that will be helpful in Chapters \ref{cha:ICERMR1} and \ref{cha:ICERM2}. We begin with giving a formal definition of a \textit{translation surface}:
+
+\begin{defn}
+\label{defn:TranSurf} \cite[Defn 1.7]{WrightSurvey}
+A \textbf{translation surface} is an equivalence class of polygons in the plane with edge identification: Each translation surface is a finite union of polygons in $\C$, together with a choice of pairing of parallel sides of equal length that are on ``opposite sides." Two such collections of polygons are considered to define the same translation surface if one can be cut into pieces along straight lines and these pieces can be translated and re-glued to form the other collection of polygons. When a polygon is cut in two, the two new boundary components must be identified, and two polygons can be glued together along a pair of edges only if these edges are identified.
+\end{defn}
+
+\subsection{Cone Points, Saddle Connections, Cylinders, and Stratum}
+Consider the \textit{golden L} translation surface pictured in Figure \ref{fig:ConePoint1}. This particular surface will be explored in detail in Chapter \ref{cha:ICERMR1}. Notice opposite and parallel sides are identified by letters. There are 4 side identifications in total.
+
+\begin{figure}[h]
+    \centering
+    \input{TikzFigures/LTranslationSurf.tikz}
+    \caption{The golden L translation surface.}
+    \label{fig:ConePoint1}
+\end{figure}
+
+We draw 8 points on vertices and edges, as shown in Figure \ref{fig:ConePoint1}. By our side identifications, these are a singular point. Furthermore, if we draw a circle around the point, forming a closed curve, and label the angles, we get something like Figure \ref{fig:ConePoint2}.
+
+\begin{figure}[ht]
+    \centering
+    \input{TikzFigures/LTranslationSurfAngles}
+    \caption{The golden L with a closed curve around its cone point.}
+    \label{fig:ConePoint2}
+\end{figure}
+
+Adding up all of the angles, we get $6\pi$. This is weird because in $\C$, there is exactly $2\pi$ angle around each point. We call points like this with more angle than $2\pi$ \textit{cone points}. Furthermore, we say this point has \textit{cone angle} $6\pi$. It is a fact that the cone angles of a translation surface are integer multiples of $2\pi$ \cite{WrightSurvey}.
+
+An important object that we will come back to in Chapter \ref{cha:ICERMR1} is a \textit{saddle connection}, which is a geodesic segment that begins and ends at cone points, and has no cone points on its interior. A saddle connection can be characterized by its length and its direction relative to the horizontal direction.
+
+A \textit{cylinder} is a maximal family of periodic trajectories (closed geodesics) in a periodic direction, with boundaries given by saddle connections.  See Figure \ref{DPSurf} for visual demonstration of cylinders.
+
+We define the \textit{stratum} $\mathcal{M}(\alpha_1, \alpha_2, \dots , \alpha_k)$ to be the collection of translation surfaces with $k$ cone points of angles $2(\alpha_1+1)\pi$, $2(\alpha_2+1)\pi$, $\dots$, $2(\alpha_k+1)\pi$. As an example, the golden L in Figure \ref{fig:ConePoint1} is in the stratum $\mathcal{M}(2)$.
+
+\begin{figure}[h]
+    \centering
+    \input{TikzFigures/OctagonCylinders.tikz}
+    \caption{The cylinder decomposition of the regular octagon translation surface in the horizontal direction. A longer cylinder (dark gray) and a shorter cylinder (light gray) are separated by saddle connections (black dashes).}
+    \label{DPSurf}
+\end{figure}
+
+\subsection{A Second Definition of a Translation Surface}
+In addition to Definition \ref{defn:TranSurf}, there is an equivalent definition of a translation surface: \cite[Defn 1.1]{WrightSurvey}
+
+\begin{defn}[Second Definition of a Translation Surface]
+\label{defn:TranSurfRiemann}
+A \textit{translation surface} $(X, \omega)$ is a nonzero Abelian differential $\omega$ on a Riemann surface $X$.
+\end{defn}
+
+\noindent \textbf{Note:} There is a third equivalent definition of a translation surface, which we will discuss in Chapter \ref{cha:ICERM2}.
+
+\begin{rmk} \label{rem:zeroscorr}
+Zeros of $\omega$ of order $n$ in Definition \ref{defn:TranSurfRiemann} correspond to cone points with cone angle $2(n+1)\pi$ in Definition \ref{defn:TranSurf}. The term \textit{singularity} is often used to describe these points.
+\end{rmk}
+
+A proof of the equivalence between Definitions \ref{defn:TranSurf} and \ref{defn:TranSurfRiemann} may be found in \cite{WrightSurvey}. As an example, the square torus in Figure \ref{fig:Unfolding3} can be defined under Definition \ref{defn:TranSurfRiemann} by $(\C/\Z[i],dz)$.
+
+%\noindent \textbf{Note:} Figure \ref{fig:SquareTube} is itself not a translation surface, at least not by our definitions. It is simply used to illustrate an intermediate step of going between Definitions \ref{defn:TranSurf} and \ref{defn:TranSurfRiemann}.
+
+\subsection{Genus of a Translation Surface}
+A way to characterize a translation surface is by its \textit{genus}. Let $(X, \omega)$ be a translation surface as in Definition \ref{defn:TranSurfRiemann}. Simply put, the $genus$ of $(X, \omega)$ is the number of holes present in the surface. We will use the square torus given in Figure \ref{fig:SquareTrans} as an example. By our edge identifications, the top and bottom edges are the same, so we may fold our 2-Dimensional surface into a 3-Dimensional surface by gluing the top and bottom edges together, giving us Figure \ref{fig:SquareTube}. Similarly, the left and right edges are the same, so we may fold our surface to bring those edges together, giving us Figure \ref{fig:SquareTorus}. We can clearly see there is one hole present, so we say the square torus has genus 1.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}{.33\textwidth}
+  \centering
+  \input{TikzFigures/Folding1.tikz}
+  %\includegraphics[width=.6\linewidth]{images/SquareTrans.png}
+  \caption{Square torus with sides identified.}
+  \label{fig:SquareTrans}
+\end{subfigure}%
+\begin{subfigure}{.33\textwidth}
+  \centering
+  \input{TikzFigures/Folding2.tikz}
+  %\includegraphics[width=.8\linewidth]{images/SquareTube.png}
+  \caption{Intermediate step.}
+  \label{fig:SquareTube}
+\end{subfigure}
+\begin{subfigure}{.33\textwidth}
+  \centering
+  \includegraphics[width=.8\linewidth]{images/SquareTorus.png}
+  \caption{Square torus after gluing.}
+  \label{fig:SquareTorus}
+\end{subfigure}
+\caption{Gluing the square torus according to side identifications gives a surface with one hole.}
+\label{fig:TorusTransition}
+\end{figure} 
+
+
+A classic relationship between the genus and the number of zeros of $\omega$ is
+\begin{equation} \label{eqn:genus}
+    n = 2g-2
+\end{equation}
+where $n$ is the number of zeros of $\omega$, counted with multiplicity, and $g$ is the genus \cite[Theorem 1.2]{WrightSurvey}. Furthermore, we can use Equation \ref{eqn:genus} with Remark \ref{rem:zeroscorr} to calculate genus from stratum: If a translation surface is in the stratum $\mathcal{M}(\alpha_1, \alpha_2, \dots , \alpha_k)$, then it has genus 
+$$g = \left( 2+\sum_{i=1}^{k} \alpha_i \right)/2.$$

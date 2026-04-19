@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=0.86]\textbf{}
+    \draw (1.61803+1, 1.61803) -- (0,0); %[thick, loosely dotted]
+    \draw (0,0) -- (1.61803, 0) -- (1.61803+1, 0);
+    %\draw[thick, loosely dotted] (0, 0) -- (1.61803+1, 1.61803);
+    \draw (1.61803+1, 1.61803) -- (1.61803, 1.61803);
+    \draw[thick, densely dotted] (0, 1.61803) -- (1.61803, 1.61803+1);
+    \draw (1.61803, 1.61803+1) -- (0, 1.61803+1);
+    \draw[blue,thick,dashed] (1.61803+1, 0) -- (1.61803+1, 1.61803);
+    \draw[blue,thick,dashed] (0, 0) -- (0, 1.61803+1);
+    \draw[blue,thick,dashed] (1.61803, 1.61803) -- (1.61803, 1.61803+1);
+    \draw (1.61803/2, 1.61803 +1/2) node[anchor=south east, shift={(1mm,-1mm)}] {a};
+    \draw (1.61803/2 + 1/2, 1.61803/2) node[anchor=south east, shift={(1mm,-1mm)}] {b};
+\end{tikzpicture}  %sigma_0 * golden L cut lines and paste

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=2.1]
+    \draw[thick] (0,0) -- (4,0) -- (0, 2) -- (0,0);
+    \draw (0,0) node[anchor=north east] {$(0,0)$};
+    \draw (4,0) node[anchor=north] {$(k_m, 0)$};
+    \draw (0,2) node[anchor=east] {$(0,1)$};
+    \draw[ultra thick, ->] (0, 1.3) -- (0.5,0.9);
+    \draw[fill=red, text=black] (0, 1.3) circle (1pt) node[anchor=east] {$(0, 1-x)$};
+    \draw (0,1.3) node[anchor=south west]  {$\beta$};
+    \draw (0.25, 0.95) node[anchor=south west] {$\vec{s}=\begin{pmatrix} k_m v_1 \\ -v_2 \end{pmatrix}$};
+\end{tikzpicture}

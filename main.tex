@@ -1,0 +1,48 @@
+\documentclass{book}
+
+\usepackage{preamble}
+
+%\title{Billiards and Translation Surfaces  \\ 
+%    \large Senior Thesis}
+%\author{Aidan Mager \\
+%    Advisor: Jayadev Athreya}
+
+\begin{document}
+
+\frontmatter
+
+%\maketitle
+\import{sections/}{Title.tex}
+\tableofcontents
+
+\addcontentsline{toc}{chapter}{\protect\numberline{}Preface}   % indent
+%\addcontentsline{toc}{chapter}{Preface}    % no indent
+\chapter*{Preface}
+\import{sections/}{Preface.tex}
+
+\mainmatter
+
+\chapter{Literature Review on Billiards and Translation Surfaces}
+\label{cha:litreview}
+\import{sections/}{LitReview.tex}
+
+\chapter[Long and Short Periodic Trajectories in the Pentagon]{Long and Short Periodic Billiard Trajectories in the Regular Pentagon}
+\label{cha:ICERMR1}
+\import{sections/}{ICERM1.tex}
+
+\chapter{Newforms to Flat Atlases}
+\label{cha:ICERM2}
+\import{sections/}{ICERM2.tex}
+
+\addcontentsline{toc}{chapter}{\protect\numberline{}Interlude: Equivalent Billiards}
+\chapter*{Interlude: Equivalent Billiards}
+\import{sections/}{Interlude.tex}
+
+\chapter{Random Inelastic Billiards}
+\label{cha:WXML}
+\import{sections/}{WXML.tex}
+
+
+\printbibliography
+
+\end{document}

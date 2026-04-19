@@ -1,0 +1,5 @@
+\begin{tikzpicture}[scale=0.75]
+    \draw (-5,3)node[circle,fill,inner sep=1.5pt]{}--(-4, 4)node[circle,fill, blue, inner sep=1.5pt]{}--(-3.5, 3.25)--(-2.5, 4.5)--(0,0)node[circle,blue,fill,inner sep=1.5pt]{}--(1.5, 3)--(2.25, 1.5)node[circle,fill,blue,inner sep=1.5pt]{}--(3,0)node[circle,fill,inner sep=1.5pt]{};    
+    \draw[dashed](-4,4)node[above,blue]{$P_{j-n_1}$}--(0,0)node[below,blue]{$P_{j}$}--(2.25, 1.5)node[right,blue]{$P_{j+n_2}$};
+    \draw[red](-5,3)--(0,0)--(3,0);
+\end{tikzpicture}\

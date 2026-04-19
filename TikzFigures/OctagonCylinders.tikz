@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=1]
+    \node[regular polygon,regular polygon sides=8, minimum size=5cm, draw, fill=gray] at (0,0) {};
+    \node[rectangle, fill=lightgray, minimum width = 4.6cm, 
+    minimum height = 1.87cm] (r) at (0,0) {};
+    \draw[ultra thick, dashed] (-2.3, 0.95)--(2.3, 0.95); %black!30!green, 
+    \draw[ultra thick, dashed] (-2.3, -0.95)--(2.3, -0.95);
+    \draw (2.3, 0) node[anchor=west] {c};
+    \draw (-2.3, 0) node[anchor=east] {c};
+    \draw (-1.6, 1.6) node[anchor=south east] {d};
+    \draw (1.6, 1.6) node[anchor=south west] {b};
+    \draw (1.6, -1.6) node[anchor=north west] {d};
+    \draw (-1.6, -1.6) node[anchor=north east] {b};
+    \draw (0, 2.3) node[anchor=south] {a};
+    \draw (0, -2.3) node[anchor=north] {a};
+\end{tikzpicture}

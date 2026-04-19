@@ -1,0 +1,278 @@
+\section{Introduction}
+In \cite{dl}, Diana Davis and Samuel Leli\`evre study the rich behavior of periodic billiard trajectories in the regular pentagon by using the correspondence of the pentagonal billiard table with the double pentagon and golden L translation surfaces. Their work demonstrated how, in a fixed periodic direction, the corresponding periodic billiard trajectories in the regular pentagon are either long, short, or hit a corner when starting from the midpoint of an edge. To illustrate, a short trajectory and a long trajectory in a particular direction are shown in Figure \ref{fig:LongShortEx}. As a consequence, McMullen asked whether it can be determined if a billiard trajectory is short, long, or hits a corner given a direction and midpoint of an edge \cite{McMullenQ}. This chapter describes an algorithm for determining just that.
+
+This chapter is structured as follows. Key definitions and preliminaries are discussed in \S \ref{sec:R1Prelim}. The algorithm itself, along with a proof, are presented in \S \ref{sec:StateAlgo}. Finally, a consequence of the algorithm that may reduce the steps needed is explored in \S \ref{sec:SimplifyTree}.
+
+\begin{figure}[h]
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \includegraphics[width=0.85\textwidth]{images/ExLong.png}
+        %\caption{$\sigma_3$}
+    \end{subfigure}%
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \includegraphics[width=0.85\textwidth]{images/ExShort.png}
+        %\caption{$\sigma_3$ after cut and paste}
+    \end{subfigure}
+    \caption{A long trajectory emanating from side 3 (left) and a short trajectory emanating from side 1 (right) in a the direction $132$ in the regular pentagon.}
+    \label{fig:LongShortEx}
+\end{figure}
+
+\section{Preliminaries} \label{sec:R1Prelim}
+\subsection{Unfolding the Regular Pentagon}
+We begin with the regular pentagon billiard table with the sides numbered as in Figure \ref{fig:LongShortEx}. Using the technique outlined in \S \ref{sec:unfolding}, we may \textit{unfold} the regular pentagon billiard table into its corresponding translation surface, often called the \textit{necklace}. Veech in \cite{Veech} gives the necklace in Figure \ref{fig:necklace}. The necklace is in fact a 5-fold covering of the \textit{double pentagon}. Since the double pentagon is simpler, we will consider trajectories within it instead. For more on this unfolding, see \cite{Veech, dl}.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/PentagonNecklace.png}
+    \caption{The regular pentagon (left) unfolded into the necklace (center), which is a 5-fold covering of the double pentagon (right) \cite[Figure 2]{dl}.}
+    \label{fig:necklace}
+\end{figure}
+
+\subsection{Going from the Double Pentagon to the Golden L}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{images/GoldenLtoDoublePentagon.png}
+    \caption{The double pentagon may be squeezed by $P$ then cut and pasted to form the golden L \cite[Figure 4]{mcMullen}.}
+    \label{fig:goldenLtoDoublePentagon}
+\end{figure}
+
+Recall the golden ratio $\phi$, defined to be
+$$\phi = \frac{1+\sqrt{5}}{2} \approx 1.618.$$
+Note that $\phi$ is a root of the polynomial $x^2 - x - 1 = 0$, so it satisfies a useful identity: $\phi^2 = \phi +1$. We then construct the \textit{golden L} by taking a $\phi \times \phi$ square and gluing two $1\times \phi$ rectangles to adjacent sides and identifying opposite and parallel sides. We construct the \textit{double pentagon} by gluing two pentagons together and identifying opposite and parallel sides (see \cite{dl} for further information on the double pentagon). Let 
+\begin{equation}
+    P = \begin{pmatrix} 1 & \cos{\pi/5} \\ 0 & \sin{\pi/5} \end{pmatrix}.
+\end{equation}
+
+\begin{lem} \cite[Lemma 2.3]{dl} \label{lem:LongShortConnec}
+The matrix $P$ takes the golden L surface to the double pentagon surface, and its inverse $P^{-1}$ takes the double pentagon to the golden L. In particular, they take long cylinder vectors to long cylinder vectors, and the same for short cylinder vectors.
+\end{lem}
+
+\subsection{Periodic Trajectories in the Double Pentagon and the Golden L}
+The following corollary allows us to jump between periodic directions in the double pentagon and periodic directions in the golden L:
+\begin{cor} \cite[Corollary 2.4]{dl}
+\thlabel{cor:InversePisPer}
+    A direction $\vec{v}$ is periodic on the double pentagon if and only if the direction $P^{-1}\vec{v}$ is periodic on the golden L.
+\end{cor}
+
+Since it is right angled, the golden L is often easier to work with than the double pentagon. As such, we want to work with periodic trajectories in the golden L and then use Corollary \ref{cor:InversePisPer} to jump pack into the double pentagon. To further understand periodic trajectories in the golden L, we give the following definition: 
+
+\begin{defn}
+We denote the stabilizer of $(X, \omega)$ under the action of $\slr$ by $\operatorname{SL}(X, \omega)$.  The \textbf{Veech Group} of $(X, \omega)$ is the image of $\operatorname{SL}(X, \omega)$ in $\operatorname{PSL}_2\mathbb{R}$.  If $\operatorname{SL}(X, \omega)$ is a lattice, then $(X, \omega)$ is a Veech surface.
+\end{defn}
+
+Per \cite[Lemma 2.6]{dl}, the following matrices generate the Veech group of the Golden L:
+\begin{center}
+    $\sigma _0 = \begin{pmatrix} 1 & \phi \\ 0 & 1 \end{pmatrix}$, \;
+    $\sigma _1 = \begin{pmatrix} \phi & \phi \\ 1 & \phi \end{pmatrix}$, \;
+    $\sigma _2 = \begin{pmatrix} \phi & 1 \\ \phi & \phi \end{pmatrix}$, \;
+    $\sigma _3 = \begin{pmatrix} 1 & 0 \\ \phi & 1 \end{pmatrix}$.
+\end{center}
+
+The image of each $\sigma_i$ acting on the golden L before and after cut and paste can be seen in Figures \ref{sigma0app} - \ref{sigma3app}. Notice we can always cut and paste to get back to the golden L, a consequence of $\sigma_i$ being in the Veech group. See Figure \ref{cutandpaste} for a visual demonstration of how the cut and paste operation works on the golden L after applying $\sigma_0$.  Note the cut and paste operation respects side identifications and the cut lines may become new side identifications. \par
+\begin{figure}[h]
+\centering
+    \begin{subfigure}[h]{0.45\textwidth}
+        \centering
+        \input{TikzFigures/Sigma0Cut.tikz}
+        %\caption{$\sigma_0$ with cuts.}
+    \end{subfigure}
+    \begin{subfigure}[h]{0.45\textwidth}
+        \centering
+        \input{TikzFigures/Sigma0CutPaste.tikz}
+        %\caption{$\sigma_$ with cut and paste.}
+    \end{subfigure}
+    \caption{$\sigma_0$ acting on the golden L before and after cutting along the vertical blue dashed lines.}
+    \label{cutandpaste}
+\end{figure}
+
+Next, consider a periodic trajectory within the golden L. Periodic trajectories in the golden L are precisely those with slope in $\mathbb{Q}[\sqrt{5}]$ \cite{Pierre}. The following theorem gives us a way to express any periodic direction in the golden L as a product of finitely many $\sigma_i$'s and the horizontal vector $(\begin{smallmatrix} 1 \\ 0 \end{smallmatrix}\big)$:
+
+\begin{thm} \cite[Theorem 2.22]{dl}
+\thlabel{thm:TreeWordThm}
+    Corresponding to any periodic direction vector $\vec{v}$ in the first quadrant on the golden L is a unique sequence $a_v=(k_1, k_2, \dots, k_n)$ of sectors such that $\vec{v} = \ell_{\vec{v}} \sigma_{k_n}\dots \sigma_{k_1}\big(\begin{smallmatrix} 1\\ 0 \end{smallmatrix}\big)$ for some length $\ell_{\vec{v}}$.
+\end{thm}
+
+We refer to this sequence of integers $k_1 k_2 \dots k_n$ as a \textit{tree word}. See Example \ref{ex:treeword} below for an example of calculating the periodic direction vector from a tree word.
+
+\begin{example}
+\label{ex:treeword}
+    The vector $\vec{v}$ in the direction 21 in the golden L is given by
+    \begin{align*}
+        \vec{v} = \sigma_1 \cdot \sigma_2 \cdot \begin{pmatrix} 1\\ 0 \end{pmatrix} = \begin{pmatrix} \phi & \phi \\ 1 & \phi \end{pmatrix} \cdot \begin{pmatrix} \phi & 1 \\ \phi & \phi \end{pmatrix} \cdot \begin{pmatrix} 1\\ 0 \end{pmatrix} = \begin{pmatrix} 2\phi + 2 \\ 2\phi + 1 \end{pmatrix}. %\tag{Recall $\phi^2 = \phi +1$}
+    \end{align*}
+\end{example}
+%Proofs of \thref{thm:TreeWordThm} and \thref{cor:InversePisPer} can be found on pages 10 and 5 in \cite{dl}, respectively.
+
+\subsection{Weierstrass Points of the Golden L}
+\label{weierstrass}
+Next, we Inscribe a pentagon within the golden L and label the midpoints of the sides as shown in Figure \ref{fig:goldLWP}. These midpoints coincide with the \emph{Weierstrass} points, which are also the midpoints of the edges in the double pentagon. Moreover, they correspond to the labeled midpoints in the regular pentagon (as shown Figure \ref{fig:LongShortEx}).
+
+\begin{figure}[h]
+    \centering
+    \input{TikzFigures/GoldenLInscribed.tikz}
+    \caption{The golden L with the inscribed pentagon in red and with Weirstrass points labeled.}
+    \label{fig:goldLWP}
+\end{figure}
+
+\begin{figure}[p]
+    \centering
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \input{TikzFigures/Sigma0IS.tikz}
+        %\caption{$\sigma_0$}
+    \end{subfigure}%
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \input{TikzFigures/Sigma0ISCutPaste.tikz}
+        %\caption{$\sigma_0$ after cut and paste}
+    \end{subfigure}
+    \caption{Image under $\sigma_0$ before and after cut and paste.}
+    \label{sigma0app}
+\end{figure}
+\begin{figure}[p]
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \input{TikzFigures/Sigma1IS.tikz}
+        %\caption{$\sigma_1$}
+    \end{subfigure}%
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \input{TikzFigures/Sigma1ISCutPaste.tikz}
+        %\caption{$\sigma_1$ after cut and paste}
+    \end{subfigure}
+    \caption{Image under $\sigma_1$ before and after cut and paste.}
+    \label{fig:sigmais}
+    \label{sigma1app}
+\end{figure}
+\begin{figure}[p]
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \input{TikzFigures/Sigma2IS.tikz}
+        %\caption{$\sigma_2$}
+    \end{subfigure}%
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \input{TikzFigures/Sigma2ISCutPaste.tikz}
+        %\caption{$\sigma_2$ after cut and paste CHANGE}
+    \end{subfigure}
+    \caption{Image under $\sigma_2$ before and after cut and paste.}
+    \label{sigma2app}
+\end{figure}
+\begin{figure}[p]
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \input{TikzFigures/Sigma3IS.tikz}
+        %\caption{$\sigma_3$}
+    \end{subfigure}%
+    \begin{subfigure}{0.5\textwidth}
+        \centering
+        \input{TikzFigures/Sigma3ISCutPaste.tikz}
+        %\caption{$\sigma_3$ after cut and paste}
+    \end{subfigure}
+    \caption{Image under $\sigma_3$ before and after cut and paste.}
+    \label{sigma3app}
+\end{figure}
+
+\begin{rmk} \label{rmk:horizontalcylin}
+    In the horizontal direction, the points labeled 1 and 2 in Figure \ref{fig:goldLWP} lie in the short cylinder, the points labeled 3 and 4 lie in the long cylinder, and the point labeled 5 lies on a saddle connection.
+\end{rmk}
+
+Furthermore, these Weierstrass points are the only periodic points of the golden L under action of the Veech group (see \cite[\S 2]{WrightSurvey} for review of periodic points on Veech surfaces).  As a consequence, the action of the Veech group elements over the golden L permutes the points, as seen in Figures \ref{sigma0app} - \ref{sigma3app}.
+
+\begin{lem} \label{prop:permutation}
+For each $\sigma_i$, the permutation of the Weierstrass points (as labeled in Figure \ref{fig:goldLWP}) is a product of disjoint transpositions in the symmetric group $S_5$ given by the following:
+\begin{center}
+    $\tau_0 = (1\; 2)(3\; 4)$,\; $\tau_1 = (1\; 3)(2\; 5)$,\; $\tau_2 = (1\; 4)(3\; 5)$,\; $\tau_3 = (2\; 3)(4\; 5)$
+\end{center}
+with $\tau_i$ being the permutation associated with $\sigma_i$.
+\end{lem}
+
+\begin{proof}
+    This can be verified by the image of the golden L under each $\sigma_i$ after cut and paste (see Figures \ref{sigma0app} - \ref{sigma3app}).
+\end{proof}
+
+\begin{rmk}
+Since $\tau_i$ is a product of disjoint transpositions, it has order 2, so $\tau_i^{-1} = \tau_i$ for all i. As a result, the permutation associated with $\sigma_i^{-1}$ is $\tau_i$.
+\label{rem:order}
+\end{rmk}
+
+\newpage
+\section{Statement of Algorithm} \label{sec:StateAlgo}
+We give our algorithm as the following theorem:
+\begin{thm} \label{thm:MainAlgo}
+Given a vector $\vec{v}$ in a periodic direction in the regular pentagon, a starting midpoint on side $J \in \{1,2,3,4,5\}$, we can determine if the trajectory is long, short, or a saddle connection in the following way: Find the tree word $a = k_1 k_2 \dots k_n$ associated with $P^{-1}\vec{v}$, and consider the product
+$$\tau := \tau_{k_1} \cdot \tau_{k_{2}} \cdots \tau_{{k_n}} \in S_5.$$
+Then,
+\begin{itemize}
+    \item If $\tau(J) \in \{1, 2\}$, then the trajectory is short. 
+    \item If $\tau(J) \in \{3, 4\}$, then the trajectory is long. 
+    \item If $\tau(J) = 5$, then the trajectory is a saddle connection.
+\end{itemize}
+\end{thm}
+
+\section{Proof of Algorithm and Example} \label{sec:proofAlgo}
+\begin{proof}[Proof of Algorithm]
+    Corollary \ref{cor:InversePisPer} tells us $P^{-1}\vec{v}$ is periodic in the golden L, and Theorem \ref{thm:TreeWordThm} gives us a corresponding tree word $k_1 k_2 \cdots k_n$ such that $P^{-1}\vec{v} = \ell _{\vec{v}} \sigma_{k_n}\cdots \sigma_{k_2} \sigma_{k_1} \big(\begin{smallmatrix} 1\\ 0 \end{smallmatrix}\big)$ for some some length $\ell _{\vec{v}}$. We then apply the following sequence of inverse matrices to the left of both the golden L and the direction vector $P^{-1}\vec{v}$:
+    $$\sigma_{k_1}^{-1} \sigma_{k_2}^{-1} \cdots  \sigma_{k_n}^{-1}.$$
+    There's two things that happen. First, the direction vector is changed. All the $\sigma_i$'s cancel out, leaving us with the horizontal vector $\ell _{\vec{v}} \big(\begin{smallmatrix} 1\\ 0 \end{smallmatrix}\big)$.
+    
+    Secondly, the golden L is acted on by this product. Recall $\sigma_i$ is in the Veech group of the golden L, so $\sigma_i^{-1}$ must also be in the Veech group. Then by closure, the product above must also be in the Veech group. As a result, we may perform cut and paste operations and get back to the golden L. Moreover, by Proposition \ref{prop:permutation} and Remark \ref{rem:order}, the labeled midpoints (the Weierstrass points) will be permuted by the product $\tau := \tau_{k_1} \cdot \tau_{k_{2}} \cdots \tau_{{k_n}}$. Thus, midpoint $J$ will be sent to midpoint $\tau(J)$. We then have a horizontal direction originating from midpoint $\tau(J)$ on the golden L. Remark \ref{rmk:horizontalcylin} tells us if midpoint $\tau(J)$ is in a long cylinder, short cylinder, or on a saddle connection in the horizontal direction (see Figure \ref{fig:horizL}). Finally, we use Lemma \ref{lem:LongShortConnec} to jump back to regular pentagon. The result follows immediately.
+\end{proof}
+
+\begin{figure}[h]
+    \centering
+    %\includegraphics[scale=.27]{Images/Screen Shot 2021-08-18 at 2.58.30 PM.png}
+    \input{TikzFigures/GoldenLHorizontalTraj.tikz}
+    \caption{A short trajectory (top), long trajectory (middle), and saddle connection (bottom) in the horizontal direction in the golden L.}
+    \label{fig:horizL}
+\end{figure}
+
+To illustrate how we implement this algorithm, we give the following example:
+
+\begin{example}
+    Consider the direction 21 in the regular pentagon. The algorithm tells us to evaluate
+    $$\tau = \tau_2 \cdot \tau_1 =(1\; 4)(3\; 5) \cdot (1\; 3)(2\; 5) = (1\; 5 \; 2\; 3\; 4).$$
+    Then $\tau(1) = 5$, $\tau(2) = 3$, $\tau(3)=4$, $\tau(4)=1$, and $\tau(5)=2$. Thus, the algorithm tells us that midpoints 4 and 5 are in the short cylinder, midpoints 2 and 3 are in the long cylinder, and midpoint 1 is a saddle connection. To check this, we can draw in exactly what the trajectories look like in the regular pentagon. From Example \ref{ex:treeword}, the direction 21 in the golden L corresponds to the direction vector $\vec{v} = (2\phi + 2, 2 + 1)$. We then calculate the corresponding direction on the regular pentagon:
+    $$P\vec{v} = \begin{pmatrix} 1 & \cos{\pi/5} \\ 0 & \sin{\pi/5} \end{pmatrix} \cdot \begin{pmatrix} 2\phi + 2 \\ 2 + 1 \end{pmatrix} \approx \begin{pmatrix} 8.66 \\ 2.49 \end{pmatrix}.$$
+    We can then draw in the trajectory using the standard rules of billiards. The trajectories originating from midpoints 2, 3, 4, and 5 can be found in Figure \ref{fig:LongShortEx2} below. Clearly, the drawn trajectories agree with algorithm.
+\end{example}
+\begin{figure}[h]
+        \begin{subfigure}{0.5\textwidth}
+            \centering
+            \includegraphics[width=0.8\textwidth]{images/21LongFromSides23.png}
+            %\caption{$\sigma_3$}
+        \end{subfigure}%
+        \begin{subfigure}{0.5\textwidth}
+            \centering
+            \includegraphics[width=0.8\textwidth]{images/21ShortFromSides45.png}
+            %\caption{$\sigma_3$ after cut and paste}
+        \end{subfigure}
+        \caption{A long trajectory (left) and a short trajectory (right) in the direction 21.}
+        \label{fig:LongShortEx2}
+    \end{figure}
+
+\section{Simplifying Tree Words}\label{sec:SimplifyTree}
+For a given finite tree word $a = k_1 k_2 \dots k_n$, we define the \textit{derived word} $a'$ to be $a$ with the removal of repeated pairs of numbers. That is, if $k_i=k_{i+1}$, then both $k_i$ and $k_{i+1}$ will be removed. We say $a$ is a \textit{base word} if $a=a'$. Thus, every tree word has a corresponding base word, and that base word can be reached by deriving said tree word until there are no more repeated pairs of numbers.
+
+Let $\Omega$ be the space of all possible tree words. Let $\langle e \rangle$ denote the empty word. Define $\mu : \Omega \to \Omega$ to be the function that takes a tree word to its base word. 
+
+\begin{example}
+    Consider the tree word $a=231221$. Then $a'=2311$. We may derive again and get $a''=23$. Notice $a''$ does not have any pairs of numbers, so it cannot be derived further. Thus, the base word for $a=231221$ is $a''=23$. Furthermore, we write $\mu(231221)=23$.
+\end{example}
+
+We now state a corollary to our main theorem that may help reduce the calculations needed for our algorithm.
+
+\begin{cor}
+    For any given tree word $a$, the corresponding base word $\mu(a)$ and $a$ have the same midpoints in the long cylinder, short cylinder, and on a saddle connection.
+\end{cor}
+
+\begin{proof}
+    Consider a tree word that contains a pair of numbers $k_i k_i$. By our algorithm, we then consider the product $\tau= \cdots \tau_{k_i}\tau_{k_i} \cdots $. But by Remark \ref{rem:order}, $\tau_{k_i}\tau_{k_i}=(1)$, the identity element of $S_5$. Thus, this pair numbers in our tree word cancel out, resulting in the derived tree word having the same midpoints in the same cylinders as our original tree word. This may then be repeated until we reach the base word, proving the corollary.
+\end{proof}
+
+This has an interesting consequence; when we run the algorithm on a tree word, we may first reduce the tree word to its base word and then run the algorithm on that base word. This will have the desired result. As a result, for any tree word whose base word is $\langle e \rangle$, it is immediate that the midpoints $1,2$ lie in the short cylinder, midpoints $3,4$ lie in the long cylinder, and midpoint $5$ lies on a saddle connection. Thus, we ask the following question:
+
+\begin{question}
+    Given a tree word of length $2n$, what is the probability the base word will be the empty word $\langle e \rangle$, i.e., what is the probability that $\mu(a)=\langle e \rangle$ for a given tree word $a$ of length $2n$?
+\end{question}

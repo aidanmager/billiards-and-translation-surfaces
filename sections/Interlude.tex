@@ -1,0 +1,42 @@
+In Chapters \ref{cha:litreview} and \ref{cha:ICERMR1}, we studied the dynamics of a single point-mass (billiard ball) in a 2-dimensional billiard table. From this, one might ask if we can apply this knowledge to other dynamical systems. Indeed, there is a connection between a single point-mass in 2-dimensions and multiple point-masses in 1-dimension. Specifically, the motion of two point-masses on an interval (with elastic collisions) is equivalent to the motion of a single point-mass in a right triangular billiard table \cite{kerchoff}.
+
+In particular, suppose we have two point-masses: $\alpha_1, \alpha_2$ with masses $m_1,m_2$, velocities $v_1,v_2$ and starting positions $p_1,p_2 \in [0,1]$, respectively, in the interval $[0,1]$. Denote this system $I$. Let $\gamma_i: \R^+ \to [0,1]$ be the piece-wise continuous position of $\alpha_i$ as a function of time. Assuming $p_1<p_2$, we see that $\gamma_1(t) \leq \gamma_2(t)$ for all $t$. Furthermore, there must be some $t_0$ such that $\gamma_1(t_0)=0$. That is, there is some time $t_0$ where $\alpha_1$ collides with the left boundary. Let $x=\gamma_2(t_0)$. Then at $t=t_0$, the system looks something like Figure \ref{fig:BilliardInterv}.
+
+\begin{figure}[h]
+    \centering
+    \input{TikzFigures/BilliardInterval.tikz}
+    \caption{Point-masses $\alpha_1,\alpha_2$ on the unit interval.}
+    \label{fig:BilliardInterv}
+\end{figure}
+
+Let $k_m = m_1/m_2$ be the ratio of masses. The motion of $\alpha_1,\alpha_2$ beginning at $t=t_0$ is then equivalent to the motion of a single point-mass $\beta$ of velocity $\vec{s}= \begin{pmatrix} k_m v_1 \\ -v_2 \end{pmatrix}$, starting point $(0,1-x)$ in the triangle with vertices $(0,0), (0,1), (k_m,0)$, as seen in Figure \ref{fig:BilliardTriang}. Denote this system $T$.
+
+\begin{figure}[h]
+    \centering
+    \input{TikzFigures/BilliardTriangle.tikz}
+    \caption{The point-mass $\beta$ in a right triangular billiard table.}
+    \label{fig:BilliardTriang}
+\end{figure}
+
+We then have the the following connections between $I$ and $T$:
+\begin{itemize}
+    \item Collision of $\alpha_1$ with $\alpha_2$ in $I$ $\Longleftrightarrow$ collision of $\beta$ with the hypotenuse in $T$.
+    \item Collision of $\alpha_1$ with left boundary in $I$ $\Longleftrightarrow$ collision of $\beta$ with left leg in $T$.
+    \item Collision of $\alpha_2$ with right boundary in $I$ $\Longleftrightarrow$ collision of $\beta$ with bottom leg in $T$.
+\end{itemize}
+
+The equivalency of these two systems can give us insights into the dynamics of each. For instance, we can use the fact that every right angle triangle has a periodic trajectory to easily find masses $m_1,m_2$ and velocities $v_1,v_2$ that give periodic motion for two point-masses in an interval; it is any combination that satisfies
+\begin{equation} \label{eqn:perTri}
+    \frac{v_2}{v_1}=- \left( \frac{m_1}{m_2} \right)^2 .
+\end{equation}
+
+To see why this is true, suppose two point-masses have masses and velocities that satisfy Equation \ref{eqn:perTri}. The corresponding system in $T$ will be a point-mass traveling in the direction
+$$\vec{s} = \begin{pmatrix} k_m v_1 \\ -v_2 \end{pmatrix} = \begin{pmatrix} \frac{m_1}{m_2}v_1 \\ -v_2 \end{pmatrix}.$$
+Equation \ref{eqn:perTri} requires $v_1$ and $v_2$ to have opposite signs, so we know the point-mass must collide first with the hypotenuse, which can be expressed as a vector $$\vec{h}=\begin{pmatrix} k_m \\ -1 \end{pmatrix}=\begin{pmatrix} \frac{m_1}{m_2} \\ -1 \end{pmatrix}.$$ 
+Then, taking the dot product of $\vec{s}$ and $\vec{h}$, we see
+$$\vec{s} \cdot \vec{h} = \left( \frac{m_1}{m_2} \right)^2 v_1 + v_2 = -\left( \frac{v_2}{v_1}\right) v_1 + v_2 = 0.$$
+Thus, the trajectory is orthogonal to the hypotenuse, giving rise to a periodic trajectory. Hence, our original system of two point-masses in an interval has periodic motion.
+
+%$\vec{s}=v_2\begin{pmatrix} k_v \\ -1 \end{pmatrix}$
+%Also suppose $\alpha_1$ lies to the left of $\alpha_2$. Notice $\alpha_1$ will always be to the left of $\alpha_2$. We may then adjust the system to begin when $\alpha_1$ is on the left boundary
+% We then define $$\Tilde{\gamma_i} \coloneqq \gamma_i(t + t_0)$$ to be the trajectory of $\alpha_i$ beginning when $\alpha_1$ collides with the left boundary.

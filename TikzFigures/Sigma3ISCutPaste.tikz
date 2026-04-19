@@ -1,0 +1,16 @@
+\begin{tikzpicture}[scale=0.86]
+    \draw (0, 1.61803+1) -- (0, 1.61803) -- (0,0) -- (1.61803, 1.61803+1);
+    \draw (1.61803, 0) -- (1.61803+1, 1.61803); %cut by y-(phi+1)
+    \draw (1.61803+1, 0) -- (1.61803+1, 1.61803) -- (1.61803, 0); %cut by y-(2*phi+1)
+    \draw (1.61803, 1.61803) -- (1.61803, 1.61803+1) -- (0, 0); %cut by y-(phi+1)
+    \draw[red] (1.61803, 0) -- (1.61803+1, 1.61803) -- (1.61803, 1.61803) -- (0, 0);
+    \draw[red] (0, 1.61803+1) -- (0, 1.61803) -- (1.61803, 1.61803+1);
+    \draw (1.61803, 1.61803) -- (1.61803+1, 1.61803); %[blue,thick,dashed]
+    \draw (0, 0) -- (1.61803+1, 0);
+    \draw (0, 1.61803+1) -- (1.61803, 1.61803+1);
+    \filldraw[red] (0, 1.61803+0.5) circle (2pt) node[anchor=west] {1};
+    \filldraw[red] (1.61803/2, 0.5*1.61803) circle (2pt) node[anchor=west] {2};
+    \filldraw[red] (1.61803/2, 1.61803+0.5) circle (2pt) node[anchor=west] {3};
+    \filldraw[red] (1.61803+0.5, 0) circle (2pt) node[anchor=north] {4};
+    \filldraw[red] (1.61803+0.5, 0.5*1.61803) circle (2pt) node[anchor=south] {5};
+\end{tikzpicture}  %golden L * sigma_3 with cut and paste

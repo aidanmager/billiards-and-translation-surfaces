@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+    \draw[thick,-] (0,0) -- (7.5,0) node[anchor=north west] {x};
+    \draw[thick,-] (0,0) -- (0,6.5) node[anchor=south east]{t};%drawing axes
+    \foreach \x in {0,1,2,3,4,5,6,7}
+    \draw (\x cm,1pt) -- (\x cm,-1pt) node[anchor=north] {$\x$};%labeling x axis
+    \foreach \x in {1,2,3,4,5,6}%filling in red particles
+    \draw (\x,0)node[circle,red,fill,inner sep=1.5pt]{};
+    \foreach \y in {1.5,3,4.5,6}
+    \draw (1pt,\y cm) -- (-1pt,\y cm);
+    \draw(-1pt,1.5 cm) node[anchor=east]{$0.5$};
+    \draw(-1pt,3 cm) node[anchor=east]{$1$};
+    \draw(-1pt,4.5 cm) node[anchor=east]{$1.5$};
+    \draw(-1pt,6 cm) node[anchor=east]{$2$};
+    \draw (1,0) -- (1.5,1.5) -- (1.5,4.5) --(4/3,6) node[anchor=south]{$A_1$};
+    \draw (2,0) -- (1.5,1.5);
+    \draw (3,0) -- (1.5,4.5);
+    \draw (4,0) -- (4.5,1.5);
+    \draw (5,0) -- (4.5,1.5)--(4.5, 6);
+    \draw[dashed] (4.5, 6)--(4.5, 6.5)node[anchor= east]{$A_2$};
+    \draw (6,0) -- (7,3);
+    \draw[dashed] (7,3) -- (7.5,4.5)node[anchor=south east]{$A_3$};
+\end{tikzpicture}

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[scale=1.4]
+    \draw[thick] (0,0) -- (2,0) -- (2,2) -- (0,2) -- (0,0);
+    \draw[thick] (0,2) -- (0,4) -- (2,4) -- (2,2);
+    \draw[thick] (2,4) -- (4,4) -- (4,0) -- (2,0);
+    \draw[thick] (2,2) -- (4,2);
+    \draw[ultra thick, ->] (1,0) -- (3.98,2.98);
+    %\draw[ultra thick, ->] (2,1) -- (0.02,2.98);
+    \draw[ultra thick, ->] (0,3) -- (0.98,3.98);
+    \draw (0, 1) node[anchor=east] {a};
+    \draw (0, 3) node[anchor=east] {a};
+    \draw (4, 1) node[anchor=west] {a};
+    \draw (4, 3) node[anchor=west] {a};
+    \draw (1, 2) node[anchor=south] {b};
+    \draw (3, 2) node[anchor=south east] {b};
+    \draw (2, 1) node[anchor=north west] {c};
+    \draw (2, 3) node[anchor=west] {c};
+    \draw (1, 0) node[anchor=north] {d};
+    \draw (3, 0) node[anchor=north] {d};
+    \draw (1, 4) node[anchor=south] {d};
+    \draw (3, 4) node[anchor=south] {d};
+\end{tikzpicture}

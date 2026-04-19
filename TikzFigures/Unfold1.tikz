@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.4]
+    \draw[thick] (0,0) -- (2,0) -- (2,2) -- (0,2) -- (0,0);
+    \draw[ultra thick, ->] (1,0) -- (1.98,0.98);
+    \draw[ultra thick, ->] (2,1) -- (1.02,1.98);
+    \draw[ultra thick, ->] (1,2) -- (0.02,1.02);
+    \draw[ultra thick, ->] (0,1) -- (0.98,0.02);
+    \draw (0, 1) node[anchor=east] {a};
+    \draw (1, 2) node[anchor=south] {b};
+    \draw (2, 1) node[anchor=west] {c};
+    \draw (1, 0) node[anchor=north] {d};
+\end{tikzpicture}

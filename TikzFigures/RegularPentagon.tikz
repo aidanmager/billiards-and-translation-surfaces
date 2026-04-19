@@ -1,0 +1,5 @@
+\begin{tikzpicture}[scale=4]
+    \node[regular polygon,
+    draw,
+    regular polygon sides = 5] (p) at (0,0) {};
+\end{tikzpicture}

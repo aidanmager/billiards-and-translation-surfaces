@@ -1,0 +1,103 @@
+\section{Introduction}
+Inelastic particles, or \textit{sticky particles}, have been studied in relation to the \textit{pressureless Euler system} in  $(0, \infty) \times \R^d$:
+\begin{equation}\label{eq:pressureless}
+    \begin{cases}
+      \partial _t \rho + div(\rho v) = 0 \\
+      \partial _t (\rho v) + div(\rho v \otimes v) = 0
+    \end{cases}
+\end{equation}
+where $\rho(t,x)$ and $v(t,x)$ are the density and velocity fields of gas particles, respectively \cite{stefano2020sticky}. Note that these equations may be derived from the usual Euler equations for ideal compressible fluids by letting the pressure go to zero \cite{brenier}.
+This system governs how an ideal pressureless system of gas particles evolves over time. Such a system has been proposed by Zeldovic in \cite{zeldovic} as a simplified model for early formations of galaxies, where individual dust particles floating in space may collide and form newer, bigger particles. Bianchini in \cite{stefano2020sticky} proved that this system admits a unique sticky particle solution.
+
+In one dimension, solutions to \eqref{eq:pressureless} can be obtained in the limit of a discrete system of sticky particles (see \cite{hynd2020sticky}) often with an interaction potential. Suidan in \cite{Suidan} studied a similar problem in the aggregation of masses of a discrete inelastic gravitational system - one in which the particles attract each other with gravitational force proportional to the product of their masses. In this paper, we focus on such a discrete system with no potential, which Suidan refers to as the Ballistic case, where particles move in piecewise linear trajectories. Our main result reframes this system in terms of a cumulative momentum diagram, providing a new geometric picture of the situation that simplifies the determination of how many clusters of particles form.
+
+In \S \ref{sec:WXMLprelim}, we provide the necessary definitions and main theorem statement. \S \ref{sec:StatementThm} states our main theorem, and \S \ref{sec:WXMLproof} contains the proof of our result.
+
+\section{Preliminaries}
+\label{sec:WXMLprelim}
+\subsection{Inelastic particle systems}
+We begin with the real line $\R$. A \textit{particle} $a:=(m,x,v)\in\R_{>0}\times\R \times \R$ is an ordered triple whose elements denote mass, initial position, and initial velocity, respectively. A \textit{system of $n$ particles} is then a collection of particles $(a_1, a_2, \dots, a_n)$ equally spaced on the real line. Additionally, the particles are ordered by position, so $x_i < x_j$ if and only if $i<j$. Furthermore, every particle $a_i$ in this system has a unique trajectory $\gamma_i:[0,\infty)\to\R$, which is a continuous, piecewise linear function of time. We then define our system to have the following properties: (see Proposition 2.1 in \cite{hynd2020sticky})
+%A \textit{system of $n$ particles} denotes an $n$-tuple of particles $(a_i, a_2, \dots, a_n)$ satisfying $x_i\neq x_j$ for $i\neq j$, and ordered such that $x_i<x_j$ if and only if $i<j$.
+%To each particle $a_i$ in our system, we may associate a unique trajectory $\gamma_i:[0,\infty)\to\R$, which is a continuous, piecewise linear map satisfying the following properties (see Proposition 2.1 in \cite{hynd2020sticky}):
+\begin{enumerate}
+    \item The trajectory of particle $a_i$ begins at $x_i$ and has initial velocity $v_i$. \label{init} % i.e. $\gamma_i(0)=x_i,\, \dot\gamma(0+)=v_i$ \label{init}
+    \item If particles $a_i$ and $a_j$ collide, they stick together and form what may be thought of as a ``new particle" of mass $m_i + m_j$. This property is appropriately called \emph{stickiness}. \label{stick} %i.e. if $\gamma_i(s)=\gamma_j(s)$, then $\gamma_i(t)=\gamma_j(t)$ for all $t\geq s$
+    \item If some particles collide, the velocity of the ``new particle" formed obeys the \emph{conservation of momentum}. \label{cons} % If $\gamma_{i_1}(t)=\cdots=\gamma_{i_\ell}(t)\neq \gamma_{i}(t)$ at some $t>0$, then \[\dot\gamma_{i_j}(t+)=\frac{\sum_{k=1}^\ell m_{i_k}\dot\gamma_{i_k}(t-)}{\sum_{k=1}^\ell m_{i_k}}\] for $i_j\in\{i_1,\ldots,i_\ell\}$ \textit{(conservation of momentum)}.\label{cons}
+\end{enumerate}
+
+\begin{figure}
+    \centering
+    \input{TikzFigures/TreeDiagram.tikz}
+    \caption{Clusters for unit mass particles with initial velocities $(+1,-1-1,+1,-1,+1)$.}
+    \label{fig:traj}
+    \vspace{10pt}
+\end{figure} 
+
+We denote $\dot\gamma(t+)$ to be the velocity of particle $a_i$ at time $t$. Notice the velocity exists for all $t\in[0,\infty)$, but may not be continuous.
+
+Observe that the continuity of trajectories and Property \ref{stick} together imply that if particles $a_i,a_j$ collide by time $t$, then all particles $a_k$ for $i\leq k\leq j$ must have collided by time $t$. Also, by Property \ref{cons}, we can recover the velocity of a particle at any time from the initial conditions of all particles involved in the collision. That is, at a given time $t\in[0,\infty)$, if $J\subset(1,\ldots, n)$ is the subset of indices such that  $\gamma_i(t)=\gamma_j(t)$ for all $j\in J$, then the velocity of $a_i$ is 
+\begin{align}
+    \dot\gamma_{i}(t+)=\frac{\sum_{j\in J} m_{j}v_j}{\sum_{j\in J} m_j}.\label{velo}
+\end{align}
+
+Using these trajectories to define an equivalence relation, we can partition our system into \textit{clusters}: two particles $a_i,a_j$ are in the same cluster $A_k$ if and only if $\lim_{t\to\infty}|\gamma_i(t)-\gamma_j(t)|=0$. By our observation above, we may order our clusters $A_i, A_2, \dots, A_{\ell}$ such that $i<j$ if and only if the initial position of any particle in $A_i$ is less than the initial position of any particle in $A_j$ (see Figure  \ref{fig:traj}). The velocity of a cluster is the velocity of any constituent particle, for $t$ large enough such that all particles in the cluster share the same trajectory. 
+
+\begin{figure}
+    \centering
+    \input{TikzFigures/CummulativeDiagram.tikz}
+    \caption{The cumulative momentum diagram for the same system.} 
+    \label{fig:sub2}
+\end{figure}
+
+\subsection{Cumulative momentum diagrams and polygons}
+Given a system of $n$ particles, we now give an associated construction using initial momenta as follows. Let $P_k:=(\sum_{i=1}^km_i,\sum_{i=1}^km_iv_i)$, $P_0:=(0,0)$, and let $L_k$ be the line segment in $\R^2$ connecting $P_{k-1},P_k$, for $1\leq k\leq n$. We may view $\Gamma(f):=\bigcup_{k=1}^nL_k$ as the graph of a continuous, piecewise linear function $f:[0,\sum_{i=1}^nm_i]\to\R$, $f(0)=0$.
+
+Recall that the convex envelope of $f$ is defined by 
+$$conv(f):=\sup\{g\leq f:\, g\, \text{ is convex}\}.$$
+The properties of $f$ imply $r:= conv(f):[0,\sum_{i=1}^nm_i]\to\R$ is also a continuous, piecewise linear function; let $\Gamma(r)$ denote its graph and $(R_i)$ its linear components of constant slope, ordered by increasing $x$-coordinate of its left endpoint. Observe that $(R_i)$ has monotonically increasing slope due to the convexity of $r$. Together, we refer to $\Gamma(f)\cup\Gamma(r)$ as the \textit{cumulative momentum diagram} of our system. 
+
+For each $R_i$, there are points $(P_{i_k})$, with $P_{i_k}\in R_i$, ordered by increasing $x$-coordinate. A \textit{polygon} $T$ in our diagram refers to either 
+%\setlist{nolistsep}
+\begin{enumerate}
+    \item The simple polygon bounded by $\Gamma(f)$ and the portion of $R_i$ joining $P_{i_k}, P_{i_{k+1}}$, for $i_{k+1}\neq i_k+1$; or
+    \item The line segment $L_{i_{k+1}}$ when $i_{k+1}=i_k+1$ (the ``degenerate'' case).
+\end{enumerate}
+We can now decompose our diagram into a sequence of polygons $(T_i)_{i=1}^\ell$, ordered using the $x$-coordinate of the vertex (or endpoint) with smallest $x$-coordinate in each polygon. This further induces a partition on our system $(a_i)_{i=1}^n$, where $a_i,a_j\in T_k$ if and only if $L_i,L_j$ belong to an edge of $T_k$. In an abuse of language, the \textit{slope of} $T$ refers to the slope of the linear component $R$ that bounds $T$. See Figure \ref{fig:sub2} for an example diagram, and note $T_3$ is a line segment that counts as a polygon by our rules above.
+
+\begin{figure}[b]
+\centering
+\input{TikzFigures/ProofDiagram.tikz}
+\caption{}\label{fig:pf}
+\end{figure}
+
+\newpage
+\section{Statement of theorem} \label{sec:StatementThm}
+Our main result states that given a system of particles, there is a bijection between ordered clusters $A_i$ and ordered polygons, with $A_i=T_i$.
+
+\begin{thm}\label{main}
+Let $(a_1, a_2, \dots, a_n)$ be a system whose cumulative momentum diagram decomposes into polygons $(T_1, T_2, \dots, T_{\ell})$. Then the system partitions into clusters $(A_1, A_2, \dots, A_{\ell})$ with $A_j=T_j$, and the velocity of $A_j$ is given by the slope of $T_j$.
+\end{thm}
+
+\section{Proof of main result}
+\label{sec:WXMLproof}
+The key step in showing our main result is the ability to consider polygons in isolation, where particles outside a given polygon never interact with particles within. This is the statement of the following ``cutting'' lemma, which utilizes the monotonicity of $(R_i)$:
+
+\begin{lem}\label{key}
+Particles in $T_i$ never collide with particles in $T_\ell$ for $i\neq \ell$.
+\end{lem}
+\begin{proof}
+By our observation following Property \ref{stick}, it suffices to show that $\dot\gamma_{j}(t+)\leq \dot\gamma_{j+1}(t+)$ for all $t\geq 0$, where $j$ is the index of the particle $a_j\in T_i$ with largest $x$-coordinate. Observe that until $a_j,a_{j+1}$ collide, their respective velocities at any time are given by 
+\begin{align}
+    \dot\gamma_{j}(t+)&=\frac{\sum_{k=0}^{n_1-1}m_{j-k}v_{j-k}}{\sum_{k=0}^{n_1-1}m_{j-k}}\label{left}\\ 
+    \dot\gamma_{j+1}(t+)&=\frac{\sum_{k=1}^{n_2}m_{j+k}v_{j+k}}{\sum_{k=1}^{n_2}m_{j+k}} \label{right}
+\end{align}
+for $n_1,n_2\geq 1$, according to \eqref{velo}. The right hand side of \eqref{left} is the slope of the line passing through $P_{j-n_1}$ and $P_{j}$, which is sharply bounded above by $R$, the slope of $T_i$; this follows from $P_j\in\Gamma(r)$ and the convexity of $r$. Similarly, the right hand side of \eqref{right} is the slope of the line passing through $P_{j}$ and $P_{j+n_2}$, which is sharply bounded below by $\tilde R$, the slope of $T_{i+1}$ (see Figure \ref{fig:pf}). Due to monotonicity of polygon slopes, we know $R\leq \tilde R$, and therefore $\dot\gamma_{j}(t+)\leq \dot\gamma_{j+1}(t+)$ as needed.
+\end{proof}
+
+\noindent\textbf{Proof of Theorem: } We proceed by induction. Suppose our system partitions into one polygon $T$ with slope $R=\frac{\sum_{k=1}^nm_kv_k}{\sum_{k=1}^nm_k}$. Let $A_1, A_2, \dots, A_N$ be the clusters of our system, and denote the velocity of $A_i$ by $W_i$. If $J$ is the maximal collection of indices of particles belonging to $A_i$, let $M_i:=\sum_{k\in J}m_k$. 
+
+Because these clusters do not collide, we have $W_i\leq W_{i+1}$. The velocity $W_1$ is given by \eqref{right} with $j=0$, which by the reasoning in the proof of Lemma \ref{key} gives $W_1\geq R$. Combined with conservation of momentum, this yields
+\[\sum_{k=1}^n m_kv_k=\sum_{j=1}^NM_jW_j\geq W_1\sum_{j=1}^NM_j\geq R\sum_{k=1}^nm_k=\sum_{k=1}^n m_kv_k.\]
+It follows immediately that $W_1=R$ and $N=1$.
+
+Assume our theorem holds for $\ell-1$ polygons, and consider a system partitioned into $\ell$ polygons. Let $a_j$ be the particle with largest $x$-coordinate belonging to the $T_{\ell-1}$. By Lemma \ref{key}, particles in $\bigcup_{i=1}^{\ell-1}T_i$ do not collide with particles in $T_{\ell}$. Thus, the first $\ell-1$ polygons may be considered in isolation from the rest of the system, so by our inductive hypothesis, $a_1, a_2, \dots, a_j$ partitions into $\ell-1$ clusters with $A_j=T_j$. We are then left with the particles in $T_\ell$, which upon applying our base case reasoning corresponds to the single cluster $A_\ell$. \qedsymbol
